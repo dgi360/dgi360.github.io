@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלון מקדים לצ'ק-אפ פיננסי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one quiet column, one question group per screen, a single action at the bottom.
+     the only loud element is the serif question; inputs are bare underlines */
+  --bg:#f6f8f7; --surface:#ffffff; --ink:#122320; --muted:#5d6e6a; --line:#cfd9d6; --accent:#0e6f66; --accent-ink:#ffffff; --soft:#e2efec; --crit:#b3372a;
+  --display:'Frank Ruhl Libre','Times New Roman',serif; --body:'IBM Plex Sans Hebrew','Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1412;--surface:#131d1b;--ink:#e8f0ee;--muted:#93a6a1;--line:#2c3a37;--accent:#4dbfb1;--accent-ink:#04211e;--soft:#16302c;--crit:#f08477}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1412;--surface:#131d1b;--ink:#e8f0ee;--muted:#93a6a1;--line:#2c3a37;--accent:#4dbfb1;--accent-ink:#04211e;--soft:#16302c;--crit:#f08477}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:22px 22px 40px;min-height:100%;display:flex;flex-direction:column;gap:28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
+.prog{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:33%;transition:width .35s ease}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.15;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:8px 0 0}
+.free{display:inline-block;background:var(--soft);color:var(--accent);font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+form{display:flex;flex-direction:column;gap:26px}
+.step{display:flex;flex-direction:column;gap:26px}
+.step[hidden],[hidden]{display:none!important}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld>span,.grp>span{font-size:.9rem;font-weight:500;color:var(--muted)}
+input[type=text],input[type=tel],textarea{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:8px 0;width:100%;font-size:1.2rem}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--accent)}
+textarea{min-height:110px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:1.05rem}
+.money{position:relative}
+.money input{direction:ltr;text-align:right;padding-right:26px;font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:500}
+.money::before{content:"₪";position:absolute;right:0;bottom:11px;color:var(--muted);font-size:1.15rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grp{display:flex;flex-direction:column;gap:10px;border:0;padding:0;margin:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;background:var(--surface)}
+.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;color:var(--muted)}
+.consent input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.nav{display:flex;gap:12px;align-items:center;margin-top:6px}
+.btn{font:inherit;font-weight:600;font-size:1.05rem;border:0;border-radius:12px;padding:15px 22px;background:var(--accent);color:var(--accent-ink);cursor:pointer;flex:1;text-align:center;text-decoration:none}
+.btn[aria-busy="true"]{opacity:.6;pointer-events:none}
+.back{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:15px 8px;font-weight:500}
+.btn:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.err{color:var(--crit);font-weight:500;margin:0}
+.done{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:8vh}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.hp{display:none!important}
+footer{margin-top:auto;font-size:.82rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="DK360" style="direction:ltr;flex:none"><circle cx="24" cy="24" r="23" fill="var(--accent)"/><circle cx="24" cy="24" r="19.6" fill="none" stroke="var(--accent-ink)" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="1.5 2.6"/><g fill="var(--accent-ink)"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="var(--accent-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="var(--accent-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38.4" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.6" letter-spacing="1" fill="var(--accent-ink)">DK</text></svg><span dir="ltr">DK360</span></div>
+    <div class="prog" id="prog">1 / 3</div>
+  </header>
+  <div class="bar" id="barwrap"><i id="bar"></i></div>
+
+  <form id="f" novalidate>
+    <input class="hp" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <section class="step" data-s="0">
+      <div><span class="free">הפגישה הראשונה חינם</span><h1>נעים להכיר</h1><p class="lead">דקה וחצי, שלושה מסכים. אפשר לענות בערך ולדלג על מה שלא יודעים.</p></div>
+      <label class="fld"><span>שם מלא</span><input type="text" id="n" autocomplete="name"></label>
+      <div class="two"><label class="fld"><span>טלפון</span><input type="tel" id="ph" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right"></label>
+      <label class="fld"><span>גיל</span><input type="text" id="a" inputmode="numeric" maxlength="3" dir="ltr" style="text-align:right"></label></div>
+      <fieldset class="grp"><span>מצב משפחתי</span><div class="chips" data-k="ms"><label><input type="radio" name="ms" value="רווק/ה"><span>רווק/ה</span></label><label><input type="radio" name="ms" value="בזוגיות"><span>בזוגיות</span></label><label><input type="radio" name="ms" value="נשוי/אה"><span>נשוי/אה</span></label><label><input type="radio" name="ms" value="גרוש/ה"><span>גרוש/ה</span></label></div></fieldset>
+      <fieldset class="grp"><span>ילדים</span><div class="chips" data-k="k"><label><input type="radio" name="k" value="0"><span>אין</span></label><label><input type="radio" name="k" value="1"><span>1</span></label><label><input type="radio" name="k" value="2"><span>2</span></label><label><input type="radio" name="k" value="3"><span>3</span></label><label><input type="radio" name="k" value="4"><span>4 ומעלה</span></label></div></fieldset>
+      <fieldset class="grp"><span>תעסוקה</span><div class="chips" data-k="w"><label><input type="radio" name="w" value="שכיר/ה"><span>שכיר/ה</span></label><label><input type="radio" name="w" value="עצמאי/ת"><span>עצמאי/ת</span></label><label><input type="radio" name="w" value="בעל/ת חברה"><span>בעל/ת חברה</span></label><label><input type="radio" name="w" value="קבע / כוחות הביטחון"><span>קבע / ביטחון</span></label><label><input type="radio" name="w" value="סטודנט/ית"><span>סטודנט/ית</span></label></div></fieldset>
+    </section>
+
+    <section class="step" data-s="1" hidden>
+      <div><h1>המספרים, בגדול</h1><p class="lead">הערכה מספיקה. את הדיוק נעשה יחד בפגישה.</p></div>
+      <label class="fld"><span>הכנסה חודשית נטו של הבית</span><div class="money"><input type="text" id="i1" inputmode="numeric" data-money></div></label>
+      <label class="fld"><span>הוצאה חודשית משוערת</span><div class="money"><input type="text" id="ex" inputmode="numeric" data-money></div></label>
+      <label class="fld"><span>חסכונות והשקעות, סך הכול</span><div class="money"><input type="text" id="lq" inputmode="numeric" data-money></div></label>
+      <label class="fld"><span>החזרי הלוואות ומשכנתא בחודש</span><div class="money"><input type="text" id="lp" inputmode="numeric" data-money></div></label>
+      <fieldset class="grp"><span>איפה גרים היום?</span><div class="chips" data-k="hs"><label><input type="radio" name="hs" value="בדירה בבעלותנו"><span>בדירה בבעלותנו</span></label><label><input type="radio" name="hs" value="בשכירות"><span>בשכירות</span></label><label><input type="radio" name="hs" value="אצל ההורים / אחר"><span>אצל ההורים / אחר</span></label></div></fieldset>
+    </section>
+
+    <section class="step" data-s="2" hidden>
+      <div><h1>מה הכי חשוב לכם להשיג?</h1><p class="lead">משפט אחד מספיק. דירה, יציאה מהמינוס, השקעה ראשונה, שקט.</p></div>
+      <label class="fld"><span class="hp">המטרה שלכם</span><textarea id="g" aria-label="המטרה שלכם"></textarea></label>
+      <label class="consent"><input type="checkbox" id="ok"><span>אני מסכימ/ה שהפרטים שמילאתי יישמרו אצל דן קציר וישמשו להכנת פגישת הצ'ק-אפ בלבד.</span></label>
+    </section>
+
+    <p class="err" id="err" hidden></p>
+    <div class="nav"><button type="button" class="back" id="back" hidden>חזרה</button><button type="button" class="btn" id="next">המשך</button><a class="btn" id="send" href="#" target="_blank" rel="noopener" role="button" hidden>שליחה</a></div>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,12.5 10,17.5 19,7"/></svg></div>
+    <h1 id="done-h">תודה, קיבלנו</h1>
+    <p class="lead" id="done-p">דן יעבור על הפרטים לפני הפגישה. נתראה בקרוב.</p>
+    <div class="nav" id="done-wa" hidden style="width:100%"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה לדן</a></div>
+  </section>
+  <footer>DK360 · דן קציר · <span dir="ltr">050-8536669</span></footer>
+</div>
+<script>
+'use strict';
+/* כתובת השמירה לגיליון (Google Apps Script). ריק = שליחה דרך וואטסאפ בלבד. */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxZKd3bIBcqPEJbtsUHYa3pcofu8eJ-0EfB9xwStDG74gDYOSEPbp1qut4GCXSLr6F0/exec';
+const WA='972508536669';
+const $=id=>document.getElementById(id);
+const LBL={n:'שם',ph:'טלפון',a:'גיל',ms:'מצב משפחתי',k:'ילדים',w:'תעסוקה',i1:'הכנסה חודשית נטו',ex:'הוצאה חודשית',lq:'חסכונות והשקעות',lp:'החזרים חודשיים',hs:'מגורים',g:'מטרה'};
+const ORDER=['n','ph','a','ms','k','w','i1','ex','lq','lp','hs','g'],NUM=['a','k','i1','ex','lq','lp'],CHIP=['ms','k','w','hs'];
+let step=0;
+function val(k){if(CHIP.includes(k)){const c=document.querySelector(`input[name="${k}"]:checked`);return c?c.value:''}
+  let v=$(k).value.trim();if(NUM.includes(k))v=v.replace(/[^\d]/g,'');return v}
+function data(){const d={};ORDER.forEach(k=>{let v=val(k);if(!v)return;if(NUM.includes(k)){const x=parseInt(v,10);if(isFinite(x))d[k]=x}else d[k]=v.replace(/\s*\n\s*/g,' ').slice(0,600)});return d}
+function message(d){const L=["שאלון צ'ק-אפ פיננסי"];ORDER.forEach(k=>{if(d[k]===undefined)return;L.push(LBL[k]+': '+(typeof d[k]==='number'?d[k].toLocaleString('en-US'):d[k]))});return L.join('\n')}
+function waUrl(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(message(data()))}
+function show(){document.querySelectorAll('.step').forEach(s=>{s.hidden=+s.dataset.s!==step});
+  $('prog').textContent=(step+1)+' / 3';$('bar').style.width=((step+1)/3*100)+'%';
+  $('back').hidden=step===0;$('next').hidden=step===2;$('send').hidden=step!==2;$('err').hidden=true;sync();window.scrollTo(0,0)}
+function fail(id,t){const e=$('err');e.textContent=t;e.hidden=false;if(id)$(id).focus();return false}
+function check(){if(step===0&&!$('n').value.trim())return fail('n','חסר שם מלא.');if(step===2&&!$('ok').checked)return fail('ok','צריך לסמן את ההסכמה כדי לשלוח.');return true}
+function sync(){const ok=$('n').value.trim()&&$('ok').checked;$('send').href=!ENDPOINT&&ok?waUrl():'#';if(ok)$('err').hidden=true}
+function finish(viaWa){$('f').hidden=true;$('barwrap').hidden=true;$('prog').hidden=true;$('done').hidden=false;
+  if(viaWa){$('done-h').textContent='נשאר רק לאשר את ההודעה';$('done-p').textContent='נפתחה הודעה מוכנה לדן עם הפרטים שמילאתם. מאשרים שם את השליחה, וזהו.';$('wa').href=waUrl();$('wa').textContent='לא נפתח? שליחה שוב';$('done-wa').hidden=false}
+  window.scrollTo(0,0)}
+document.querySelectorAll('[data-money]').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'').slice(0,11);i.value=d?parseInt(d,10).toLocaleString('en-US'):''}));
+$('f').addEventListener('input',()=>{$('err').hidden=true;sync()});$('f').addEventListener('change',sync);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('next').addEventListener('click',()=>{if(check()){step++;show()}});
+$('back').addEventListener('click',()=>{step--;show()});
+$('send').addEventListener('click',async e=>{
+  if(!$('n').value.trim()){e.preventDefault();step=0;show();fail('n','חסר שם מלא.');return}
+  if(!check()){e.preventDefault();return}
+  if(!ENDPOINT){sync();setTimeout(()=>finish(true),300);return}
+  e.preventDefault();if($('site').value){finish(false);return}
+  const b=$('send');b.setAttribute('aria-busy','true');b.textContent='שולח…';
+  const d=data(),body=JSON.stringify({name:d.n||'',phone:d.ph||'',age:d.a??'',marital:d.ms||'',kids:d.k??'',work:d.w||'',income:d.i1??'',expenses:d.ex??'',savings:d.lq??'',repayments:d.lp??'',housing:d.hs||'',goal:d.g||'',text:message(d)});
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});finish(false)}
+  catch(x){b.removeAttribute('aria-busy');b.textContent='שליחה';$('done-h').textContent='השליחה לא הצליחה';$('done-p').textContent='אפשר לשלוח את הפרטים לדן ישירות בהודעה.';$('f').hidden=true;$('barwrap').hidden=true;$('prog').hidden=true;$('done').hidden=false;$('wa').href=waUrl();$('done-wa').hidden=false}
+});
+show();
+</script>
+</body>
+</html>
