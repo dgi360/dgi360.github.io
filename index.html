@@ -3,152 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שאלון מקדים לצ'ק-אפ פיננסי</title>
+<meta name="theme-color" content="#071311">
+<title>DK360 · שאלון מקדים לצ'ק-אפ פיננסי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* layout: one quiet column, one question group per screen, a single action at the bottom.
-     the only loud element is the serif question; inputs are bare underlines */
-  --bg:#f6f8f7; --surface:#ffffff; --ink:#122320; --muted:#5d6e6a; --line:#cfd9d6; --accent:#0e6f66; --accent-ink:#ffffff; --soft:#e2efec; --crit:#b3372a;
-  --display:'Frank Ruhl Libre','Times New Roman',serif; --body:'IBM Plex Sans Hebrew','Segoe UI',Arial,sans-serif;
+  /* one dark world, on purpose: deep green-black, a single mint light source at the top,
+     one question per screen, every answer a tap. the glow belongs to the primary action only */
+  color-scheme:dark;
+  --bg:#071311; --surface:#0d1d1a; --raise:#122623; --ink:#eaf4f1; --muted:#8fa7a1; --line:#1e3531;
+  --accent:#2fe0c0; --accent-2:#17b89e; --accent-ink:#04201b; --soft:#0f2f2a; --crit:#ff8a7e;
+  --font:'Heebo','Segoe UI',Arial,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1412;--surface:#131d1b;--ink:#e8f0ee;--muted:#93a6a1;--line:#2c3a37;--accent:#4dbfb1;--accent-ink:#04211e;--soft:#16302c;--crit:#f08477}
-}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1412;--surface:#131d1b;--ink:#e8f0ee;--muted:#93a6a1;--line:#2c3a37;--accent:#4dbfb1;--accent-ink:#04211e;--soft:#16302c;--crit:#f08477}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:22px 22px 40px;min-height:100%;display:flex;flex-direction:column;gap:28px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
-.prog{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);width:33%;transition:width .35s ease}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.15;margin:0;text-wrap:balance}
-.lead{color:var(--muted);margin:8px 0 0}
-.free{display:inline-block;background:var(--soft);color:var(--accent);font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:99px;margin-bottom:14px}
-form{display:flex;flex-direction:column;gap:26px}
-.step{display:flex;flex-direction:column;gap:26px}
-.step[hidden],[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:
+    radial-gradient(900px 520px at 85% -12%, rgba(47,224,192,.17), transparent 62%),
+    radial-gradient(700px 520px at -10% 112%, rgba(47,224,192,.07), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:540px;margin:0 auto;padding:18px 20px 36px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:1.05rem}
+.back{font:inherit;background:var(--surface);border:1px solid var(--line);color:var(--muted);cursor:pointer;padding:8px 14px;border-radius:99px;font-weight:500;font-size:.92rem}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--accent-2),var(--accent));box-shadow:0 0 12px rgba(47,224,192,.6);transition:width .35s ease}
+main{display:flex;flex-direction:column;gap:22px;flex:1}
+.count{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+h1{font-weight:900;font-size:clamp(2rem,8.4vw,2.7rem);line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);margin:10px 0 0;font-size:1.02rem}
+.free{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid rgba(47,224,192,.35);color:var(--accent);font-weight:700;font-size:.88rem;padding:6px 14px;border-radius:99px;margin-bottom:16px}
+.free::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.hero-logo{margin-bottom:18px;filter:drop-shadow(0 0 26px rgba(47,224,192,.45))}
+.opts{display:grid;gap:10px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opt{font:inherit;color:inherit;text-align:start;cursor:pointer;background:linear-gradient(180deg,var(--raise),var(--surface));border:1px solid var(--line);border-radius:16px;padding:17px 16px;font-weight:700;font-size:1.06rem;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;transition:border-color .15s,transform .1s,box-shadow .15s}
+.opt::after{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt:hover{border-color:rgba(47,224,192,.5)}
+.opt:active{transform:scale(.985)}
+.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 30px -14px rgba(47,224,192,.75);background:linear-gradient(180deg,#143a34,#0f2a26)}
+.opt[aria-pressed="true"]::after{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304201b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5,12.5 10,17.5 19,7'/%3E%3C/svg%3E") center/13px no-repeat}
+.skip{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:10px;align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
 .fld{display:flex;flex-direction:column;gap:6px}
-.fld>span,.grp>span{font-size:.9rem;font-weight:500;color:var(--muted)}
-input[type=text],input[type=tel],textarea{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:8px 0;width:100%;font-size:1.2rem}
-input:focus,textarea:focus{outline:0;border-bottom-color:var(--accent)}
-textarea{min-height:110px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:1.05rem}
-.money{position:relative}
-.money input{direction:ltr;text-align:right;padding-right:26px;font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:500}
-.money::before{content:"₪";position:absolute;right:0;bottom:11px;color:var(--muted);font-size:1.15rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.grp{display:flex;flex-direction:column;gap:10px;border:0;padding:0;margin:0;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{cursor:pointer}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:block;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;background:var(--surface)}
-.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;color:var(--muted)}
-.consent input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--accent)}
-.nav{display:flex;gap:12px;align-items:center;margin-top:6px}
-.btn{font:inherit;font-weight:600;font-size:1.05rem;border:0;border-radius:12px;padding:15px 22px;background:var(--accent);color:var(--accent-ink);cursor:pointer;flex:1;text-align:center;text-decoration:none}
+.fld>span{font-size:.88rem;font-weight:500;color:var(--muted)}
+input[type=text],input[type=tel]{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;width:100%;font-size:1.12rem;font-weight:500}
+input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,224,192,.18)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.btn{font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:16px;padding:17px 22px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:var(--accent-ink);cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;box-shadow:0 14px 34px -12px rgba(47,224,192,.75),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn[aria-busy="true"]{opacity:.6;pointer-events:none}
-.back{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:15px 8px;font-weight:500}
-.btn:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:focus-visible,.opt:focus-visible,.back:focus-visible,.skip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .err{color:var(--crit);font-weight:500;margin:0}
-.done{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:8vh}
-.done .ok{width:72px;height:72px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.trust div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.trust b{display:block;color:var(--ink);font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.done{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:7vh}
+.done .ok{width:92px;height:92px;border-radius:50%;background:var(--soft);border:1px solid rgba(47,224,192,.4);display:grid;place-items:center;box-shadow:0 0 50px -6px rgba(47,224,192,.55)}
+footer{font-size:.8rem;color:var(--muted);text-align:center}
+[hidden]{display:none!important}
 .hp{display:none!important}
-footer{margin-top:auto;font-size:.82rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.bar i,.opt{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="DK360" style="direction:ltr;flex:none"><circle cx="24" cy="24" r="23" fill="var(--accent)"/><circle cx="24" cy="24" r="19.6" fill="none" stroke="var(--accent-ink)" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="1.5 2.6"/><g fill="var(--accent-ink)"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="var(--accent-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="var(--accent-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38.4" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.6" letter-spacing="1" fill="var(--accent-ink)">DK</text></svg><span dir="ltr">DK360</span></div>
-    <div class="prog" id="prog">1 / 3</div>
+    <div class="brand"><svg width="38" height="38" viewBox="0 0 48 48" role="img" aria-label="DK360" style="direction:ltr;flex:none"><use href="#coin"/></svg><span dir="ltr">DK360</span></div>
+    <button type="button" class="back" id="back" hidden>חזרה</button>
   </header>
   <div class="bar" id="barwrap"><i id="bar"></i></div>
-
-  <form id="f" novalidate>
-    <input class="hp" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <section class="step" data-s="0">
-      <div><span class="free">הפגישה הראשונה חינם</span><h1>נעים להכיר</h1><p class="lead">דקה וחצי, שלושה מסכים. אפשר לענות בערך ולדלג על מה שלא יודעים.</p></div>
-      <label class="fld"><span>שם מלא</span><input type="text" id="n" autocomplete="name"></label>
-      <div class="two"><label class="fld"><span>טלפון</span><input type="tel" id="ph" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right"></label>
-      <label class="fld"><span>גיל</span><input type="text" id="a" inputmode="numeric" maxlength="3" dir="ltr" style="text-align:right"></label></div>
-      <fieldset class="grp"><span>מצב משפחתי</span><div class="chips" data-k="ms"><label><input type="radio" name="ms" value="רווק/ה"><span>רווק/ה</span></label><label><input type="radio" name="ms" value="בזוגיות"><span>בזוגיות</span></label><label><input type="radio" name="ms" value="נשוי/אה"><span>נשוי/אה</span></label><label><input type="radio" name="ms" value="גרוש/ה"><span>גרוש/ה</span></label></div></fieldset>
-      <fieldset class="grp"><span>ילדים</span><div class="chips" data-k="k"><label><input type="radio" name="k" value="0"><span>אין</span></label><label><input type="radio" name="k" value="1"><span>1</span></label><label><input type="radio" name="k" value="2"><span>2</span></label><label><input type="radio" name="k" value="3"><span>3</span></label><label><input type="radio" name="k" value="4"><span>4 ומעלה</span></label></div></fieldset>
-      <fieldset class="grp"><span>תעסוקה</span><div class="chips" data-k="w"><label><input type="radio" name="w" value="שכיר/ה"><span>שכיר/ה</span></label><label><input type="radio" name="w" value="עצמאי/ת"><span>עצמאי/ת</span></label><label><input type="radio" name="w" value="בעל/ת חברה"><span>בעל/ת חברה</span></label><label><input type="radio" name="w" value="קבע / כוחות הביטחון"><span>קבע / ביטחון</span></label><label><input type="radio" name="w" value="סטודנט/ית"><span>סטודנט/ית</span></label></div></fieldset>
-    </section>
-
-    <section class="step" data-s="1" hidden>
-      <div><h1>המספרים, בגדול</h1><p class="lead">הערכה מספיקה. את הדיוק נעשה יחד בפגישה.</p></div>
-      <label class="fld"><span>הכנסה חודשית נטו של הבית</span><div class="money"><input type="text" id="i1" inputmode="numeric" data-money></div></label>
-      <label class="fld"><span>הוצאה חודשית משוערת</span><div class="money"><input type="text" id="ex" inputmode="numeric" data-money></div></label>
-      <label class="fld"><span>חסכונות והשקעות, סך הכול</span><div class="money"><input type="text" id="lq" inputmode="numeric" data-money></div></label>
-      <label class="fld"><span>החזרי הלוואות ומשכנתא בחודש</span><div class="money"><input type="text" id="lp" inputmode="numeric" data-money></div></label>
-      <fieldset class="grp"><span>איפה גרים היום?</span><div class="chips" data-k="hs"><label><input type="radio" name="hs" value="בדירה בבעלותנו"><span>בדירה בבעלותנו</span></label><label><input type="radio" name="hs" value="בשכירות"><span>בשכירות</span></label><label><input type="radio" name="hs" value="אצל ההורים / אחר"><span>אצל ההורים / אחר</span></label></div></fieldset>
-    </section>
-
-    <section class="step" data-s="2" hidden>
-      <div><h1>מה הכי חשוב לכם להשיג?</h1><p class="lead">משפט אחד מספיק. דירה, יציאה מהמינוס, השקעה ראשונה, שקט.</p></div>
-      <label class="fld"><span class="hp">המטרה שלכם</span><textarea id="g" aria-label="המטרה שלכם"></textarea></label>
-      <label class="consent"><input type="checkbox" id="ok"><span>אני מסכימ/ה שהפרטים שמילאתי יישמרו אצל דן קציר וישמשו להכנת פגישת הצ'ק-אפ בלבד.</span></label>
-    </section>
-
-    <p class="err" id="err" hidden></p>
-    <div class="nav"><button type="button" class="back" id="back" hidden>חזרה</button><button type="button" class="btn" id="next">המשך</button><a class="btn" id="send" href="#" target="_blank" rel="noopener" role="button" hidden>שליחה</a></div>
-  </form>
-
-  <section class="done" id="done" hidden>
-    <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,12.5 10,17.5 19,7"/></svg></div>
-    <h1 id="done-h">תודה, קיבלנו</h1>
-    <p class="lead" id="done-p">דן יעבור על הפרטים לפני הפגישה. נתראה בקרוב.</p>
-    <div class="nav" id="done-wa" hidden style="width:100%"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה לדן</a></div>
-  </section>
+  <input class="hp" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <main id="stage" aria-live="polite"></main>
   <footer>DK360 · דן קציר · <span dir="ltr">050-8536669</span></footer>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="coin"><circle cx="24" cy="24" r="23" fill="#2fe0c0"/><circle cx="24" cy="24" r="19.6" fill="none" stroke="#04201b" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1.5 2.6"/><g fill="#04201b"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#04201b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#04201b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38.4" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.6" letter-spacing="1" fill="#04201b">DK</text></g></defs></svg>
 <script>
 'use strict';
 /* כתובת השמירה לגיליון (Google Apps Script). ריק = שליחה דרך וואטסאפ בלבד. */
 const ENDPOINT='https://script.google.com/macros/s/AKfycbxZKd3bIBcqPEJbtsUHYa3pcofu8eJ-0EfB9xwStDG74gDYOSEPbp1qut4GCXSLr6F0/exec';
 const WA='972508536669';
 const $=id=>document.getElementById(id);
-const LBL={n:'שם',ph:'טלפון',a:'גיל',ms:'מצב משפחתי',k:'ילדים',w:'תעסוקה',i1:'הכנסה חודשית נטו',ex:'הוצאה חודשית',lq:'חסכונות והשקעות',lp:'החזרים חודשיים',hs:'מגורים',g:'מטרה'};
-const ORDER=['n','ph','a','ms','k','w','i1','ex','lq','lp','hs','g'],NUM=['a','k','i1','ex','lq','lp'],CHIP=['ms','k','w','hs'];
-let step=0;
-function val(k){if(CHIP.includes(k)){const c=document.querySelector(`input[name="${k}"]:checked`);return c?c.value:''}
-  let v=$(k).value.trim();if(NUM.includes(k))v=v.replace(/[^\d]/g,'');return v}
-function data(){const d={};ORDER.forEach(k=>{let v=val(k);if(!v)return;if(NUM.includes(k)){const x=parseInt(v,10);if(isFinite(x))d[k]=x}else d[k]=v.replace(/\s*\n\s*/g,' ').slice(0,600)});return d}
-function message(d){const L=["שאלון צ'ק-אפ פיננסי"];ORDER.forEach(k=>{if(d[k]===undefined)return;L.push(LBL[k]+': '+(typeof d[k]==='number'?d[k].toLocaleString('en-US'):d[k]))});return L.join('\n')}
-function waUrl(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(message(data()))}
-function show(){document.querySelectorAll('.step').forEach(s=>{s.hidden=+s.dataset.s!==step});
-  $('prog').textContent=(step+1)+' / 3';$('bar').style.width=((step+1)/3*100)+'%';
-  $('back').hidden=step===0;$('next').hidden=step===2;$('send').hidden=step!==2;$('err').hidden=true;sync();window.scrollTo(0,0)}
-function fail(id,t){const e=$('err');e.textContent=t;e.hidden=false;if(id)$(id).focus();return false}
-function check(){if(step===0&&!$('n').value.trim())return fail('n','חסר שם מלא.');if(step===2&&!$('ok').checked)return fail('ok','צריך לסמן את ההסכמה כדי לשלוח.');return true}
-function sync(){const ok=$('n').value.trim()&&$('ok').checked;$('send').href=!ENDPOINT&&ok?waUrl():'#';if(ok)$('err').hidden=true}
-function finish(viaWa){$('f').hidden=true;$('barwrap').hidden=true;$('prog').hidden=true;$('done').hidden=false;
-  if(viaWa){$('done-h').textContent='נשאר רק לאשר את ההודעה';$('done-p').textContent='נפתחה הודעה מוכנה לדן עם הפרטים שמילאתם. מאשרים שם את השליחה, וזהו.';$('wa').href=waUrl();$('wa').textContent='לא נפתח? שליחה שוב';$('done-wa').hidden=false}
-  window.scrollTo(0,0)}
-document.querySelectorAll('[data-money]').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'').slice(0,11);i.value=d?parseInt(d,10).toLocaleString('en-US'):''}));
-$('f').addEventListener('input',()=>{$('err').hidden=true;sync()});$('f').addEventListener('change',sync);
-$('f').addEventListener('submit',e=>e.preventDefault());
-$('next').addEventListener('click',()=>{if(check()){step++;show()}});
-$('back').addEventListener('click',()=>{step--;show()});
-$('send').addEventListener('click',async e=>{
-  if(!$('n').value.trim()){e.preventDefault();step=0;show();fail('n','חסר שם מלא.');return}
-  if(!check()){e.preventDefault();return}
-  if(!ENDPOINT){sync();setTimeout(()=>finish(true),300);return}
-  e.preventDefault();if($('site').value){finish(false);return}
-  const b=$('send');b.setAttribute('aria-busy','true');b.textContent='שולח…';
-  const d=data(),body=JSON.stringify({name:d.n||'',phone:d.ph||'',age:d.a??'',marital:d.ms||'',kids:d.k??'',work:d.w||'',income:d.i1??'',expenses:d.ex??'',savings:d.lq??'',repayments:d.lp??'',housing:d.hs||'',goal:d.g||'',text:message(d)});
-  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});finish(false)}
-  catch(x){b.removeAttribute('aria-busy');b.textContent='שליחה';$('done-h').textContent='השליחה לא הצליחה';$('done-p').textContent='אפשר לשלוח את הפרטים לדן ישירות בהודעה.';$('f').hidden=true;$('barwrap').hidden=true;$('prog').hidden=true;$('done').hidden=false;$('wa').href=waUrl();$('done-wa').hidden=false}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+/* each option: [label, value sent to the tool]. a number is the middle of the range */
+const Q=[
+ {k:'a',lbl:'גיל',q:'בני כמה אתם?',c:2,o:[['18 עד 25',22],['26 עד 35',30],['36 עד 45',40],['46 עד 55',50],['56 ומעלה',60]]},
+ {k:'ms',lbl:'מצב משפחתי',q:'מה המצב המשפחתי?',c:2,o:[['רווק/ה'],['בזוגיות'],['נשוי/אה'],['גרוש/ה']]},
+ {k:'k',lbl:'ילדים',q:'כמה ילדים יש לכם?',c:2,o:[['אין',0],['1',1],['2',2],['3',3],['4 ומעלה',4]]},
+ {k:'w',lbl:'תעסוקה',q:'במה אתם עובדים?',c:1,o:[['שכיר/ה'],['עצמאי/ת'],['בעל/ת חברה'],['קבע / כוחות הביטחון'],['סטודנט/ית']]},
+ {k:'i1',lbl:'הכנסה חודשית נטו',q:'כמה נכנס לבית בחודש, נטו?',sub:'כל ההכנסות יחד, בשקלים. בערך מספיק.',c:2,o:[['עד 8,000',6000],['8 עד 12 אלף',10000],['12 עד 18 אלף',15000],['18 עד 25 אלף',21500],['25 עד 35 אלף',30000],['מעל 35 אלף',40000]]},
+ {k:'ex',lbl:'הוצאה חודשית',q:'וכמה יוצא בחודש?',sub:'בשקלים, בלי משכנתא והלוואות.',c:2,o:[['עד 6,000',5000],['6 עד 10 אלף',8000],['10 עד 15 אלף',12500],['15 עד 20 אלף',17500],['20 עד 30 אלף',25000],['מעל 30 אלף',35000]]},
+ {k:'od',lbl:'מצב העו״ש',q:'איך נראה העו״ש ברוב החודשים?',c:1,o:[['במינוס'],['סביב האפס'],['בפלוס']]},
+ {k:'lq',lbl:'חסכונות והשקעות',q:'כמה יש לכם בצד?',sub:'חסכונות והשקעות יחד, בשקלים. בלי פנסיה.',c:2,o:[['אין כרגע',0],['עד 50 אלף',25000],['50 עד 150 אלף',100000],['150 עד 400 אלף',275000],['400 אלף עד מיליון',700000],['מעל מיליון',1500000]]},
+ {k:'lp',lbl:'החזרים חודשיים',q:'כמה אתם מחזירים בחודש?',sub:'הלוואות ומשכנתא יחד, בשקלים.',c:2,o:[['אין החזרים',0],['עד 2,000',1000],['2 עד 5 אלף',3500],['5 עד 8 אלף',6500],['8 עד 12 אלף',10000],['מעל 12 אלף',14000]]},
+ {k:'hs',lbl:'מגורים',q:'איפה אתם גרים היום?',c:1,o:[['בדירה בבעלותנו'],['בשכירות'],['אצל ההורים / אחר']]}
+];
+const GOALS=['לצאת מהמינוס','לדעת מה לעשות עם הכסף','דירה ראשונה','דירה להשקעה','לבנות חיסכון','שקט כלכלי'];
+const TOTAL=Q.length+2;
+const A={},goals=new Set();let name='',phone='',agree=false,step=0,busy=false;
+function progress(){$('bar').style.width=(step/(TOTAL-1)*100)+'%';$('back').hidden=step===0}
+function render(){
+  const s=$('stage');progress();
+  if(step===0){s.innerHTML=`<div><svg class="hero-logo" width="84" height="84" viewBox="0 0 48 48" aria-hidden="true" style="direction:ltr;display:block"><use href="#coin"/></svg>
+      <span class="free">הפגישה הראשונה חינם</span>
+      <h1>תמונת מצב פיננסית, <em>ב-360 מעלות</em></h1><p class="lead">עשר שאלות קצרות לפני הפגישה. בלי להקליד סכומים, רק ללחוץ.</p></div>
+      <div class="trust"><div><b>10</b>שאלות</div><div><b>30</b>שניות</div><div><b>0 ₪</b>פגישה ראשונה</div></div>
+      <label class="fld"><span>שם מלא</span><input type="text" id="n" autocomplete="name" value="${esc(name)}"></label>
+      <label class="fld"><span>טלפון</span><input type="tel" id="ph" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(phone)}"></label>
+      <p class="err" id="err" hidden></p><button type="button" class="btn" id="go">מתחילים</button>`;return}
+  if(step<=Q.length){const q=Q[step-1],cur=A[q.k];
+    s.innerHTML=`<div><div class="count"><span dir="ltr">${step} / ${Q.length}</span></div><h1>${esc(q.q)}</h1>${q.sub?`<p class="lead">${esc(q.sub)}</p>`:''}</div>
+      <div class="opts ${q.c===2?'c2':''}" role="group" aria-label="${esc(q.q)}">${q.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${cur&&cur[0]===o[0]?'true':'false'}"><span>${esc(o[0])}</span></button>`).join('')}</div>
+      <button type="button" class="skip" id="skip">לא יודע/ת, דלגו</button>`;return}
+  s.innerHTML=`<div><div class="count">שאלה אחרונה</div><h1>מה הכי חשוב לכם להשיג?</h1><p class="lead">אפשר לבחור כמה.</p></div>
+    <div class="opts c2" role="group" aria-label="מטרות">${GOALS.map((g,i)=>`<button type="button" class="opt" data-g="${i}" aria-pressed="${goals.has(g)}"><span>${esc(g)}</span></button>`).join('')}</div>
+    <label class="consent"><input type="checkbox" id="ok" ${agree?'checked':''}><span>אני מסכימ/ה שהפרטים שמילאתי יישמרו אצל דן קציר וישמשו להכנת פגישת הצ'ק-אפ בלבד.</span></label>
+    <p class="err" id="err" hidden></p><a class="btn" id="send" href="#" target="_blank" rel="noopener" role="button">שליחה</a>`;syncSend()}
+function go(n){step=Math.max(0,Math.min(TOTAL-1,n));render();window.scrollTo(0,0)}
+function fail(t,id){const e=$('err');if(e){e.textContent=t;e.hidden=false}if(id&&$(id))$(id).focus()}
+const num=v=>typeof v==='number';
+function message(){const L=["שאלון צ'ק-אפ פיננסי",'שם: '+name];if(phone)L.push('טלפון: '+phone);
+  Q.forEach(q=>{const a=A[q.k];if(!a)return;
+    if(a.length>1&&num(a[1])){const big=q.k!=='a'&&q.k!=='k',v=big?a[1].toLocaleString('en-US'):String(a[1]);L.push(q.lbl+': '+v+(v===a[0]?'':' (לפי הטווח: '+a[0]+')'))}
+    else L.push(q.lbl+': '+a[0])});
+  if(goals.size)L.push('מטרה: '+[...goals].join(', '));return L.join('\n')}
+function payload(){const t=k=>A[k]?A[k][0]:'';return JSON.stringify({name,phone,age:t('a'),marital:t('ms'),kids:t('k'),work:t('w'),income:t('i1'),expenses:t('ex'),savings:t('lq'),repayments:t('lp'),housing:t('hs'),goal:[[...goals].join(', '),A.od?'עו״ש: '+A.od[0]:''].filter(Boolean).join(' | '),text:message()})}
+function waUrl(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(message())}
+function syncSend(){const b=$('send');if(b)b.href=!ENDPOINT&&agree?waUrl():'#'}
+function finish(mode){$('barwrap').hidden=true;$('back').hidden=true;
+  const h=mode==='wa'?'נשאר רק לאשר את ההודעה':mode==='fail'?'השליחה לא הצליחה':'תודה, קיבלנו',
+        p=mode==='wa'?'נפתחה הודעה מוכנה לדן עם הפרטים. מאשרים שם את השליחה, וזהו.':mode==='fail'?'אפשר לשלוח את הפרטים לדן ישירות בהודעה.':'דן יעבור על הפרטים לפני הפגישה. נתראה בקרוב.';
+  $('stage').innerHTML=`<section class="done"><div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2fe0c0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,12.5 10,17.5 19,7"/></svg></div><h1>${h}</h1><p class="lead">${p}</p>${mode==='ok'?'':`<a class="btn" href="${esc(waUrl())}" target="_blank" rel="noopener" style="margin-top:8px">${mode==='wa'?'לא נפתח? שליחה שוב':'שליחה לדן'}</a>`}</section>`;window.scrollTo(0,0)}
+$('back').addEventListener('click',()=>go(step-1));
+$('stage').addEventListener('input',e=>{const t=e.target;if(t.id==='n')name=t.value;if(t.id==='ph')phone=t.value;if(t.id==='ok'){agree=t.checked;syncSend()}const er=$('err');if(er)er.hidden=true});
+$('stage').addEventListener('keydown',e=>{if(e.key==='Enter'&&step===0&&e.target.tagName==='INPUT'){e.preventDefault();$('go').click()}});
+$('stage').addEventListener('click',async e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='go'){name=name.trim();phone=phone.trim();if(!name)return fail('חסר שם מלא.','n');go(1);return}
+  if(t.id==='skip'){delete A[Q[step-1].k];go(step+1);return}
+  if(t.dataset.i!==undefined){if(busy)return;busy=true;const q=Q[step-1];A[q.k]=q.o[+t.dataset.i];
+    t.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===t?'true':'false'));setTimeout(()=>{busy=false;go(step+1)},230);return}
+  if(t.dataset.g!==undefined){const g=GOALS[+t.dataset.g];goals.has(g)?goals.delete(g):goals.add(g);t.setAttribute('aria-pressed',goals.has(g));syncSend();return}
+  if(t.id==='send'){
+    if(!agree){e.preventDefault();return fail('צריך לסמן את ההסכמה כדי לשלוח.','ok')}
+    if(!ENDPOINT){syncSend();setTimeout(()=>finish('wa'),300);return}
+    e.preventDefault();if($('site').value){finish('ok');return}
+    t.setAttribute('aria-busy','true');t.textContent='שולח…';
+    try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload()});finish('ok')}catch(x){finish('fail')}
+  }
 });
-show();
+render();
 </script>
 </body>
 </html>
