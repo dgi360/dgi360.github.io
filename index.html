@@ -77,9 +77,14 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,22
 .about summary svg{color:var(--accent);transition:transform .25s;flex:none}
 .about[open] summary svg{transform:rotate(180deg)}
 .about summary:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.aboutin{display:flex;gap:18px;align-items:center;padding:0 24px 24px;flex-wrap:wrap}
-.aboutin p{color:var(--muted);margin-top:4px}
-.about .ph{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:1.6rem;color:var(--accent);background:var(--soft);border:1px solid rgba(47,224,192,.4)}
+.aboutin{display:flex;gap:20px;align-items:center;padding:0 24px 18px;flex-wrap:wrap}
+.abtxt{flex:1;min-width:220px}.abtxt h3{font-size:1.5rem;font-weight:900}
+.role{color:var(--accent);font-weight:700;margin-top:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.86rem;font-weight:500}
+.story{padding:0 24px 26px;display:grid;gap:12px;max-width:68ch}
+.story p{color:#c4d6d1}.story b{color:var(--ink);font-weight:800}
+.about .ph{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--soft);border:2px solid var(--accent);box-shadow:0 0 0 5px rgba(47,224,192,.14),0 0 44px -6px rgba(47,224,192,.55);overflow:hidden}
 .about .ph img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .btn[aria-busy="true"]{opacity:.6;pointer-events:none}
 .btn:focus-visible,.opt:focus-visible,.pill-btn:focus-visible,.skip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -199,7 +204,7 @@ function ringSvg(){const R=92,C=2*Math.PI*R,g=10,seg=C/6-g;return `<svg viewBox=
 function landing(){return `
   <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
-    <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר: תזרים, חסכונות, פנסיה, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
+    <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר, הקצין שמבין בכסף: תזרים, חסכונות, פנסיה, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
     <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="note" style="margin-top:12px">תשע שאלות, חצי דקה, רק ללחוץ. בסוף מקבלים ציון ראשוני.</p></div>
     <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#eaf4f1"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fe0c0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fe0c0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGF</b></div></div></div></div></section>
   <section class="sec"><h2>למי זה מתאים</h2><div class="grid3">
@@ -213,7 +218,16 @@ function landing(){return `
     <div class="cardl"><span class="n">02</span><h3>פגישת צ'ק-אפ, חינם</h3><p>עוברים יחד על המספרים ורואים את התמונה המלאה, כולל תחזית קדימה.</p></div>
     <div class="cardl"><span class="n">03</span><h3>תוכנית פעולה</h3><p>יוצאים עם דוח וצעדים ברורים. מי שרוצה ממשיך לליווי חודשי, מ-200 ₪ לחודש.</p></div></div></section>
   <details class="about"><summary><span>אז מי אני?</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-    <div class="aboutin"><div class="ph" aria-hidden="true">דק</div><div><h3>דן קציר</h3><p>מייסד DGF. הסיפור המלא יעלה כאן בקרוב.</p></div></div></details>
+    <div class="aboutin"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480"></div>
+      <div class="abtxt"><h3>דן קציר</h3><p class="role">הקצין שמבין בכסף · מייסד DGF</p>
+      <div class="facts"><span>רב-סרן, חטיבת גבעתי</span><span>10 שנים בצה״ל</span><span>ממפקד כיתה עד מפקד פלוגה</span><span>משפטים, אוניברסיטת רייכמן</span></div></div></div>
+    <div class="story">
+      <p><b>עשר שנים לבשתי מדים.</b> התחלתי כמפקד כיתה בגבעתי, המשכתי למפקד פלוגה ולקצין אג״ם, והגעתי לדרגת רב-סרן. בתפקיד האחרון שלי הייתי רל״ש ראש אמ״ץ: עבדתי מול הדרג המדיני, ועסקתי בתקציבים ובאירועים בהיקף של מיליארדים.</p>
+      <p>בצבא למדתי שתוכנית טובה מתחילה בתמונת מצב אמיתית, ושאחריות על אנשים היא לא משהו שמניחים בסוף היום. את אותה גישה אני מביא לכסף שלכם.</p>
+      <p>בנדל״ן ובמניות אני משקיע כל החיים. היום אני סטודנט מצטיין למשפטים באוניברסיטת רייכמן, לקראת סיום התואר, ובמקביל משלים ב-BDO את הלימודים לרישיון ניהול תיקי השקעות ולרישוי בביטוח, גמל, השתלמות ופנסיה.</p>
+      <p>אני מתמחה בניהול תקציב משפחתי, למי שכבר יש לו הון ולמי שרק בונה אותו.</p>
+      <p>במקור מלהבים, היום בתל אביב, ובעוד חודשיים מתחתן. התוכנית שלנו: בית עם גינה, וכלב.</p>
+    </div></details>
   <section class="band"><div><h2>מוכנים לראות איפה אתם עומדים?</h2><p>חצי דקה עכשיו, פגישה ראשונה בלי עלות ובלי התחייבות.</p></div><button type="button" class="btn auto big" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></section>`}
 function render(){
   const s=$('stage');chrome();
