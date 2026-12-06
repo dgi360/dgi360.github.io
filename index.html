@@ -72,16 +72,32 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,22
 @media (max-width:760px){body.landing.pastcta .sticky{display:block}body.landing .wrap{padding-bottom:104px}}
 .ring .mark{width:46%;display:block;margin:0 auto 2px}
 .about{border:1px solid rgba(47,224,192,.32);border-radius:20px;background:linear-gradient(180deg,var(--raise),var(--surface));overflow:hidden}
-.about summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px;font-weight:900;font-size:clamp(1.4rem,4.6vw,1.9rem);color:var(--ink)}
+.about summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;color:var(--ink)}
 .about summary::-webkit-details-marker{display:none}
-.about summary svg{color:var(--accent);transition:transform .25s;flex:none}
-.about[open] summary svg{transform:rotate(180deg)}
+.about summary:hover{background:rgba(47,224,192,.05)}
+.about .sph{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--accent)}
+.about .sph img{width:100%;height:100%;object-fit:cover;display:block}
+.about .st{flex:1;min-width:0;display:flex;flex-direction:column}
+.about .st b{font-weight:900;font-size:clamp(1.3rem,4.6vw,1.8rem);line-height:1.15}
+.about .st small{color:var(--muted);font-size:.9rem}
+.about .tap{flex:none;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:var(--accent-ink);font-weight:800;font-size:.95rem;padding:10px 14px;border-radius:99px;animation:pulse 2.2s ease-out infinite}
+.about .tap svg{transition:transform .25s}
+.about .t-close{display:none}
+.about[open] .t-open{display:none}.about[open] .t-close{display:inline}
+.about[open] .tap{animation:none;background:var(--soft);color:var(--accent);border:1px solid rgba(47,224,192,.4)}
+.about[open] .tap svg{transform:rotate(180deg)}
+.about[open] .sph{display:none}
 .about summary:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.aboutin{display:flex;gap:20px;align-items:center;padding:0 24px 18px;flex-wrap:wrap}
+.aboutin{display:flex;gap:20px;align-items:center;padding:8px 24px 18px;flex-wrap:wrap}
 .abtxt{flex:1;min-width:220px}.abtxt h3{font-size:1.5rem;font-weight:900}
 .role{color:var(--accent);font-weight:700;margin-top:2px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .facts span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.86rem;font-weight:500}
+.track{display:flex;flex-wrap:wrap;gap:8px 6px;padding:0 24px 18px}
+.track span{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;font-weight:700;font-size:.9rem}
+.track span i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:.78rem;font-weight:900}
+.track span:not(:last-child)::after{content:"←";color:var(--accent);margin-inline-start:4px;font-weight:900}
+.track span:last-child{border-color:var(--accent);box-shadow:0 0 18px -6px rgba(47,224,192,.7)}
 .story{padding:0 24px 26px;display:grid;gap:12px;max-width:68ch}
 .story p{color:#c4d6d1}.story b{color:var(--ink);font-weight:800}
 .about .ph{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--soft);border:2px solid var(--accent);box-shadow:0 0 0 5px rgba(47,224,192,.14),0 0 44px -6px rgba(47,224,192,.55);overflow:hidden}
@@ -120,9 +136,9 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
 @media (max-width:760px){.ring .mid span{font-size:.74rem}.hero{grid-template-columns:minmax(0,1fr)}.hero .ringwrap{order:-1}.ring{width:210px}.band{padding:20px}}
 
 /* energy: one growth line drawn behind the hero, the mark growing in, a slow ticker, sections rising as they arrive */
-.hero{position:relative}
+.hero{position:relative;padding-bottom:128px}
 .hero>div{position:relative;z-index:1}
-.growth{position:absolute;inset:auto -20px -6px -20px;width:calc(100% + 40px);height:74%;z-index:0;pointer-events:none;opacity:.75}
+.growth{position:absolute;inset:auto -20px 0 -20px;width:calc(100% + 40px);height:120px;z-index:0;pointer-events:none;opacity:.9}
 .growth .gl{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.3,.6,.2,1) .2s forwards;filter:drop-shadow(0 0 8px rgba(47,224,192,.8))}
 .growth .ga{opacity:0;animation:fadein 1.6s ease 1.4s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
@@ -246,17 +262,16 @@ function landing(){return `
     <div class="cardl"><span class="n">01</span><h3>שאלון קצר</h3><p>תשע שאלות בלחיצה. בסוף מקבלים ציון ראשוני, עוד לפני הפגישה.</p></div>
     <div class="cardl"><span class="n">02</span><h3>פגישת צ'ק-אפ, חינם</h3><p>עוברים יחד על המספרים ורואים את התמונה המלאה, כולל תחזית קדימה.</p></div>
     <div class="cardl"><span class="n">03</span><h3>תוכנית פעולה</h3><p>יוצאים עם דוח וצעדים ברורים. מי שרוצה ממשיך לליווי חודשי, מ-200 ₪ לחודש.</p></div></div></section>
-  <details class="about rv"><summary><span>אז מי אני?</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <details class="about rv"><summary><span class="sph"><img src="dan.jpg" alt="" width="480" height="480"></span><span class="st"><b>אז מי אני?</b><small>דן קציר, הקצין שמבין בכסף</small></span><span class="tap"><span class="t-open">לחצו כאן</span><span class="t-close">סגירה</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <div class="aboutin"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480"></div>
       <div class="abtxt"><h3>דן קציר</h3><p class="role">הקצין שמבין בכסף · מייסד DGF</p>
-      <div class="facts"><span>רב-סרן, חטיבת גבעתי</span><span>10 שנים בצה״ל</span><span>ממפקד כיתה עד מפקד פלוגה</span><span>משפטים, אוניברסיטת רייכמן</span></div></div></div>
+      <div class="facts"><span>רב-סרן, חטיבת גבעתי</span><span>10 שנים בצה״ל</span><span>משפטים, אוניברסיטת רייכמן</span></div></div></div>
+    <div class="track" aria-label="המסלול הצבאי">${['מפקד כיתה','מפקד מחלקה','סגן מפקד פלוגה','מפקד פלוגה','קצין אג״ם','רל״ש ראש אמ״ץ'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
     <div class="story">
-      <p><b>עשר שנים לבשתי מדים.</b> התחלתי כמפקד כיתה בגבעתי, המשכתי למפקד פלוגה ולקצין אג״ם, והגעתי לדרגת רב-סרן. בתפקיד האחרון שלי הייתי רל״ש ראש אמ״ץ: עבדתי מול הדרג המדיני, ועסקתי בתקציבים ובאירועים בהיקף של מיליארדים.</p>
-      <p><b>בשבעה באוקטובר נלחמתי בכפר עזה.</b> משם אני יודע מה זה לקחת אחריות כשהכול על הכף.</p>
-      <p>בצבא למדתי שתוכנית טובה מתחילה בתמונת מצב אמיתית, ושאחריות על אנשים היא לא משהו שמניחים בסוף היום. את אותה גישה אני מביא לכסף שלכם.</p>
-      <p>בנדל״ן ובמניות אני משקיע כל החיים. היום אני סטודנט מצטיין למשפטים באוניברסיטת רייכמן, לקראת סיום התואר, ובמקביל משלים ב-BDO את הלימודים לרישיון ניהול תיקי השקעות ולרישוי בביטוח, גמל, השתלמות ופנסיה.</p>
-      <p>אני מתמחה בניהול תקציב משפחתי, למי שכבר יש לו הון ולמי שרק בונה אותו.</p>
-      <p>במקור מלהבים, היום בתל אביב, ובעוד חודשיים מתחתן. התוכנית שלנו: בית עם גינה, וכלב.</p>
+      <p><b>עשר שנים בצה״ל, בגבעתי.</b> התחלתי כמפקד כיתה ועליתי שלב אחרי שלב: מפקד מחלקה, סגן מפקד פלוגה, מפקד פלוגה וקצין אג״ם, בתפקידים מבצעיים ובהכשרות. בשבעה באוקטובר נלחמתי בכפר עזה. התפקיד האחרון שלי: רל״ש ראש אמ״ץ, בדרגת רב-סרן. עבודה מול הדרג המדיני, תקציבים ואירועים בהיקף של מיליארדים.</p>
+      <p><b>מה אני עושה היום.</b> מלווה אנשים בכסף שלהם, תכל׳ס: בונים תקציב משפחתי שעובד, בונים הון צעד אחרי צעד, עושים סדר בהשקעות, מאתרים עסקאות נדל״ן, או פשוט עושים סדר בכל העולם הפיננסי: פנסיה, ביטוחים, הלוואות וחסכונות. גם למי שכבר יש לו הון, וגם למי שמתחיל מאפס.</p>
+      <p><b>מאיפה הידע.</b> משקיע בנדל״ן ובמניות כל החיים. סטודנט מצטיין למשפטים באוניברסיטת רייכמן, לקראת סיום התואר, ומשלים ב-BDO את הלימודים לרישיון ניהול תיקי השקעות ולרישוי בביטוח, גמל, השתלמות ופנסיה.</p>
+      <p><b>קצת אישי.</b> במקור מלהבים, היום בתל אביב, מתחתן בעוד חודשיים. היעד: בית עם גינה וכלב.</p>
     </div></details>
   <section class="band rv"><div><h2>מוכנים לראות איפה אתם עומדים?</h2><p>חצי דקה עכשיו, פגישה ראשונה בלי עלות ובלי התחייבות.</p></div><button type="button" class="btn auto big" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></section>`}
 function reveal(){const els=[...document.querySelectorAll('.rv')];if(!('IntersectionObserver' in window)){document.body.classList.add('pastcta');return}
