@@ -112,9 +112,9 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
 /* landing */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding:14px 0 6px}
 .hero h1{font-size:clamp(2.3rem,7.2vw,4rem)}
-.hero .lead{font-size:1.12rem;max-width:34ch}
+.hero .lead{font-size:1.16rem;max-width:36ch;color:#c9dad6}
 .hero .acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
-.hero .note{color:var(--muted);font-size:.9rem}
+.hero .note{color:#a9bfba;font-size:.95rem}
 .ring{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 0 44px rgba(47,224,192,.3))}
 .ring svg{width:100%;height:100%;display:block}
 .ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring .mid>div{width:100%}
@@ -136,9 +136,10 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
 @media (max-width:760px){.ring .mid span{font-size:.74rem}.hero{grid-template-columns:minmax(0,1fr)}.hero .ringwrap{order:-1}.ring{width:210px}.band{padding:20px}}
 
 /* energy: one growth line drawn behind the hero, the mark growing in, a slow ticker, sections rising as they arrive */
-.hero{position:relative;padding-bottom:128px}
+.hero{position:relative}
 .hero>div{position:relative;z-index:1}
-.growth{position:absolute;inset:auto -20px 0 -20px;width:calc(100% + 40px);height:120px;z-index:0;pointer-events:none;opacity:.9}
+.growthwrap{margin:-6px 0 -18px}
+.growth{display:block;width:100%;height:96px;pointer-events:none}
 .growth .gl{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.3,.6,.2,1) .2s forwards;filter:drop-shadow(0 0 8px rgba(47,224,192,.8))}
 .growth .ga{opacity:0;animation:fadein 1.6s ease 1.4s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
@@ -246,11 +247,12 @@ function chrome(){const land=step<0;document.body.classList.toggle('landing',lan
   $('bar').style.width=(Math.max(0,step)/LAST*100)+'%'}
 function ringSvg(){const R=92,C=2*Math.PI*R,g=10,seg=C/6-g;return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#1e3531" stroke-width="16"/><g class="spin"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#2fe0c0" stroke-width="16" stroke-linecap="round" stroke-dasharray="${seg.toFixed(1)} ${g}"/></g><circle cx="110" cy="110" r="70" fill="none" stroke="#2fe0c0" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="2 5"/></svg>`}
 function landing(){return `
-  <section class="hero"><svg class="growth" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fe0c0" stop-opacity=".22"/><stop offset="1" stop-color="#2fe0c0" stop-opacity="0"/></linearGradient></defs><path class="ga" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28 L1000,300 L0,300 Z" fill="url(#gfill)"/><path class="gl" pathLength="1" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28" fill="none" stroke="#2fe0c0" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div><span class="free">הפגישה הראשונה חינם</span>
+  <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
     <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר, הקצין שמבין בכסף: תזרים, חסכונות, פנסיה, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
     <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="note" style="margin-top:12px">תשע שאלות, חצי דקה, רק ללחוץ. בסוף מקבלים ציון ראשוני.</p></div>
     <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#eaf4f1"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fe0c0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fe0c0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGF</b></div></div></div></div></section>
+  <div class="growthwrap"><svg class="growth" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fe0c0" stop-opacity=".22"/><stop offset="1" stop-color="#2fe0c0" stop-opacity="0"/></linearGradient></defs><path class="ga" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28 L1000,300 L0,300 Z" fill="url(#gfill)"/><path class="gl" pathLength="1" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28" fill="none" stroke="#2fe0c0" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
   <div class="ticker" aria-hidden="true"><div class="tk">${Array(2).fill(['תקציב','תזרים','כרית ביטחון','חיסכון','פנסיה','השתלמות','משכנתא','נדל״ן','השקעות','צמיחה']).flat().map(w=>`<span>${w}</span>`).join('')}</div></div>
   <section class="sec rv"><h2>למי זה מתאים</h2><div class="grid3">
     <div class="cardl"><h3>רוצים לצאת מהמינוס</h3><p>מבינים לאן הכסף הולך, בונים תקציב שאפשר לעמוד בו, ומחזירים שליטה.</p></div>
