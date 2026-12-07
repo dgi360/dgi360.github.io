@@ -46,6 +46,8 @@ h3{font-weight:800;font-size:1.12rem;margin:0}
 p{margin:0}
 .lead{color:var(--muted);margin:10px 0 0;font-size:1.02rem}
 .proof{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:600;color:var(--ink)}.proof svg{color:var(--accent);flex:none}.proof b{font-weight:900;color:var(--accent)}
+.opts.c2 .opt:last-child:nth-child(odd){grid-column:1/-1}
+.proof.big{margin:0;font-size:1.15rem;align-self:flex-start;padding:8px 16px;border-radius:99px;border:1px solid rgba(47,179,168,.4);background:var(--soft)}
 .free{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid rgba(47,179,168,.35);color:var(--accent);font-weight:700;font-size:.88rem;padding:6px 14px;border-radius:99px}
 .free::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 .free{background:rgba(230,211,163,.1);border-color:rgba(230,211,163,.42);color:var(--hi)}.free::before{background:var(--hi);box-shadow:0 0 10px var(--hi)}
@@ -305,7 +307,7 @@ const Q=[
  {k:'lq',lbl:'חסכונות והשקעות',q:'מה החסכונות שלכם, כולל הכול?',sub:'כל הכסף שיש לכם בצד, יחד: עו״ש, פיקדונות וחסכונות, קרנות השתלמות, קופות גמל, מניות והשקעות אחרות. בלי פנסיה ובלי שווי של דירה. בשקלים.',c:2,o:[['אין כרגע',0],['עד 50 אלף',25000],['50 עד 150 אלף',100000],['150 עד 400 אלף',275000],['400 אלף עד מיליון',700000],['מעל מיליון',1500000]]},
  {k:'hs',lbl:'מגורים',q:'איפה אתם גרים היום?',c:1,o:[['בדירה בבעלותנו'],['בשכירות'],['אצל ההורים / אחר']]}
 ];
-const GOALS=['לצאת מהמינוס','לדעת מה לעשות עם הכסף','דירה ראשונה','דירה להשקעה','לבנות חיסכון','תוכנית ארוכת טווח ליצירת עושר'];
+const GOALS=['לצאת מהמינוס','לדעת מה לעשות עם הכסף','דירה ראשונה','דירה להשקעה','לבנות חיסכון','תוכנית ארוכת טווח ליצירת עושר','להשקיע במניות ובשוק ההון'];
 const LAST=Q.length+1;
 const A={},goals=new Set();let name='',phone='',free='',agree=false,step=-1,busy=false;
 
@@ -331,7 +333,7 @@ function chrome(){const land=step<0;document.body.classList.toggle('landing',lan
 function ringSvg(){return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" fill="none" stroke="#2fb3a8" stroke-opacity=".28" stroke-width="16"/><circle cx="110" cy="110" r="70" fill="none" stroke="#2fb3a8" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="2 5"/></svg><div class="sweep"></div>`}
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 /* the eight parts of the picture: where each one drifts when apart (sx,sy,r) and where it sits on the ring (cx,cy) */
-const ND=[['תקציב',26,24,-8],['חיסכון',68,18,6],['פנסיה',84,38,-5],['ביטוחים',80,66,7],['הלוואות',58,86,-6],['משכנתא',30,74,9],['נדל״ן',14,48,-8],['השקעות',44,27,5]]
+const ND=[['תקציב',26,24,-8],['חיסכון',68,18,6],['פנסיה',84,38,-5],['ביטוחים',80,66,7],['הלוואות',58,86,-6],['משכנתא',30,74,9],['נדל״ן',14,48,-8],['שוק ההון',44,27,5]]
   .map((n,i)=>{const a=(-90+i*45)*Math.PI/180;return {t:n[0],sx:n[1],sy:n[2],r:n[3],cx:+(50+36*Math.cos(a)).toFixed(2),cy:+(50+36*Math.sin(a)).toFixed(2)}});
 let sceneT=null,sceneIO=null;
 function scene(){clearTimeout(sceneT);if(sceneIO){sceneIO.disconnect();sceneIO=null}
@@ -345,23 +347,24 @@ function scene(){clearTimeout(sceneT);if(sceneIO){sceneIO.disconnect();sceneIO=n
 function landing(){return `
   <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
-    <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר, הקצין שמבין בכסף: תזרים, חסכונות, פנסיה, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
+    <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר, הקצין שמבין בכסף: תזרים, חסכונות, פנסיה, מניות ושוק ההון, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
     <p class="proof"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>מאות לקוחות</b> כבר נהנים מתכנון פיננסי אצלנו</span></p>
     <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="note" style="margin-top:12px">שמונה שאלות, חצי דקה, רק ללחוץ. בסוף מקבלים ציון ראשוני.</p></div>
     <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#ece7db"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGI</b></div></div></div></div></section>
   <div class="growthwrap"><svg class="growth" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8" stop-opacity=".22"/><stop offset="1" stop-color="#2fb3a8" stop-opacity="0"/></linearGradient></defs><path class="ga" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28 L1000,300 L0,300 Z" fill="url(#gfill)"/><path class="gl" pathLength="1" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28" fill="none" stroke="#2fb3a8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
-  <div class="ticker" aria-hidden="true"><div class="tk">${Array(2).fill(['תקציב','תזרים','כרית ביטחון','חיסכון','פנסיה','השתלמות','משכנתא','נדל״ן','השקעות','צמיחה']).flat().map(w=>`<span>${w}</span>`).join('')}</div></div>
+  <div class="ticker" aria-hidden="true"><div class="tk">${Array(2).fill(['תקציב','תזרים','כרית ביטחון','חיסכון','פנסיה','השתלמות','מניות','שוק ההון','משכנתא','נדל״ן','צמיחה']).flat().map(w=>`<span>${w}</span>`).join('')}</div></div>
   <section class="sec rv"><h2>הכול מתחבר <em>לדבר אחד</em></h2><p>כל מה שרץ בשורה למעלה הוא חלק מאותה מערכת. ככה זה נראה כשמחברים אותו.</p>
     <div class="scene p1" id="scene">
-      <div class="stage" role="img" aria-label="אנימציה: תקציב, חיסכון, פנסיה, ביטוחים, הלוואות, משכנתא, נדל״ן והשקעות מפוזרים בנפרד, מתחברים במעגל סביב DGI, ואז עובדים יחד וצומחים">
+      <div class="stage" role="img" aria-label="אנימציה: תקציב, חיסכון, פנסיה, ביטוחים, הלוואות, משכנתא, נדל״ן ושוק ההון מפוזרים בנפרד, מתחברים במעגל סביב DGI, ואז עובדים יחד וצומחים">
         <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8" stop-opacity=".16"/><stop offset="1" stop-color="#2fb3a8" stop-opacity="0"/></linearGradient></defs><path class="grf" d="M4,90 C20,88 27,74 40,73 S57,55 67,50 S84,28 93,13 L93,100 L4,100 Z" fill="url(#sgf)"/><path class="grw" pathLength="1" d="M4,90 C20,88 27,74 40,73 S57,55 67,50 S84,28 93,13"/><path class="grw" pathLength="1" d="M85.5,13.6 L93,13 L93.4,20.6"/></svg>
         <div class="orbit"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rg" cx="50" cy="50" r="36" pathLength="1" transform="rotate(-90 50 50)"/><circle class="rgp" cx="50" cy="50" r="36" pathLength="1"/>${ND.map((n,i)=>`<line class="ln" pathLength="1" style="--d:${i}" x1="${n.cx}" y1="${n.cy}" x2="50" y2="50"/><line class="pl" pathLength="1" style="--d:${i}" x1="${n.cx}" y1="${n.cy}" x2="50" y2="50"/>`).join('')}</svg>
           ${ND.map((n,i)=>`<div class="nd" style="--d:${i};--sx:${n.sx}%;--sy:${n.sy}%;--r:${n.r}deg;--cx:${n.cx}%;--cy:${n.cy}%"><span><b>${n.t}</b></span></div>`).join('')}</div>
         <div class="hub" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 48 48"><use href="#coin"/></svg></div>
       </div>
-      <div class="ssteps"><p class="shint"><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg>לחצו על 1, 2 או 3 כדי לעבור בין השלבים</p>${[['היום: כל דבר מנוהל בנפרד','התקציב בבנק, הפנסיה אצל הסוכן, ההלוואות וההשקעות כל אחת לחוד.'],['מחברים הכול לתמונה אחת','ממפים את כל החלקים ורואים איך כל אחד משפיע על האחרים.'],['ואז הכסף עובד יחד, וצומח','תוכנית אחת, שבה כל שקל יודע מה התפקיד שלו.']].map((x,i)=>`<button type="button" class="sstep${i?'':' on'}" data-ph="${i}" aria-pressed="${i?'false':'true'}"><span class="n">${i+1}</span><b>${x[0]}</b><small>${x[1]}</small><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg></button>`).join('')}</div>
+      <div class="ssteps"><p class="shint"><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg>לחצו על 1, 2 או 3 כדי לעבור בין השלבים</p>${[['היום: כל דבר מנוהל בנפרד','התקציב בבנק, הפנסיה אצל הסוכן, המניות באפליקציה, וההלוואות לחוד.'],['מחברים הכול לתמונה אחת','ממפים את כל החלקים ורואים איך כל אחד משפיע על האחרים.'],['ואז הכסף עובד יחד, וצומח','תוכנית אחת, שבה כל שקל יודע מה התפקיד שלו.']].map((x,i)=>`<button type="button" class="sstep${i?'':' on'}" data-ph="${i}" aria-pressed="${i?'false':'true'}"><span class="n">${i+1}</span><b>${x[0]}</b><small>${x[1]}</small><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg></button>`).join('')}</div>
     </div></section>
   <section class="sec rv who" id="who"><h2>מי <em>אנחנו</em></h2>
+    <p class="proof big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>מאות לקוחות</b> כבר נהנים מתכנון פיננסי אצלנו</span></p>
     <div class="whointro"><p><b>DGI הוקמה על ידי דן קציר וגיא סרוסי, עם מטרה אחת: לשנות את איך שאתם חושבים ומתנהלים עם הכסף שלכם.</b></p>
       <p>תחשבו על זה: אף אחד לא לימד אותנו איך להתנהל עם כסף. אין שיעור כזה בשום מקום, ולרוב המקום היחיד שאנחנו שואבים ממנו מידע הוא המשפחה הגרעינית. הגיע הזמן לשנות את זה.</p>
       <p>בדיוק בשביל זה אנחנו כאן: לחבר את כל הנקודות שאף פעם לא חיברתם.</p></div>
@@ -388,10 +391,10 @@ function landing(){return `
     <div class="cardl"><h3>רוצים לצאת מהמינוס</h3><p>מבינים לאן הכסף הולך, בונים תקציב שאפשר לעמוד בו, ומחזירים שליטה.</p></div>
     <div class="cardl"><h3>יש כסף ששוכב בעו״ש</h3><p>ממפים מה יש, מה המטרות, ומה האפשרויות לכסף שלא עובד.</p></div>
     <div class="cardl"><h3>מחפשים את העסקה הבאה</h3><p>בודקים מוכנות לעסקת נדל״ן, בארץ ובחו״ל, ומה צריך לקרות כדי להגיע אליה.</p></div></div></section>
-  <section class="sec rv"><h2>ובונים את זה <em>מהבסיס</em></h2><p>שכבה אחרי שכבה: קודם תקציב ותזרים, ורק אחר כך חיסכון, השקעות וצמיחה.</p>
-    <div class="pyr" role="img" aria-label="פירמידה: תקציב ותזרים בבסיס, מעליהם כרית ביטחון וביטוחים, חיסכון ופנסיה, השקעות ונדל״ן, ובראש צמיחה">
+  <section class="sec rv"><h2>ובונים את זה <em>מהבסיס</em></h2><p>שכבה אחרי שכבה: קודם תקציב ותזרים, ורק אחר כך חיסכון, שוק ההון, נדל״ן וצמיחה.</p>
+    <div class="pyr" role="img" aria-label="פירמידה: תקציב ותזרים בבסיס, מעליהם כרית ביטחון וביטוחים, חיסכון ופנסיה, שוק ההון ונדל״ן, ובראש צמיחה">
       <div class="tier t1"><b>צמיחה</b></div>
-      <div class="tier t2"><b>השקעות ונדל״ן</b></div>
+      <div class="tier t2"><b>שוק ההון ונדל״ן</b><small>מניות, קרנות, נכסים</small></div>
       <div class="tier t3"><b>חיסכון, פנסיה והשתלמות</b></div>
       <div class="tier t4"><b>כרית ביטחון וביטוחים</b></div>
       <div class="tier t5"><b>תקציב ותזרים</b><small>כולל משכנתא והלוואות</small></div>
