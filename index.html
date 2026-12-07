@@ -45,6 +45,7 @@ h2{font-weight:900;font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.15;margin:0;
 h3{font-weight:800;font-size:1.12rem;margin:0}
 p{margin:0}
 .lead{color:var(--muted);margin:10px 0 0;font-size:1.02rem}
+.proof{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:600;color:var(--ink)}.proof svg{color:var(--accent);flex:none}.proof b{font-weight:900;color:var(--accent)}
 .free{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid rgba(47,179,168,.35);color:var(--accent);font-weight:700;font-size:.88rem;padding:6px 14px;border-radius:99px}
 .free::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 .free{background:rgba(230,211,163,.1);border-color:rgba(230,211,163,.42);color:var(--hi)}.free::before{background:var(--hi);box-shadow:0 0 10px var(--hi)}
@@ -128,9 +129,9 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,17
 .nd b{display:block;direction:rtl;white-space:nowrap;font-weight:800;font-size:.86rem;line-height:1;padding:9px 12px;border-radius:99px;background:#10141a;border:1px dashed #2d3745;color:var(--muted);transition:color .6s,border-color .6s,background .6s,box-shadow .6s;animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--d)*-.45s)}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .ln{fill:none;stroke:#2fb3a8;stroke-width:.45;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .4s,stroke-dashoffset 0s .4s}
-.pl{fill:none;stroke:#e6d3a3;stroke-width:.8;stroke-linecap:round;stroke-dasharray:.1 .9;opacity:0;transition:opacity .4s}
+.pl{fill:none;stroke:#bdf2ea;stroke-width:.8;stroke-linecap:round;stroke-dasharray:.1 .9;opacity:0;transition:opacity .4s}
 .rg{fill:none;stroke:#2fb3a8;stroke-width:.5;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .4s,stroke-dashoffset 0s .4s}
-.rgp{fill:none;stroke:#e6d3a3;stroke-width:1;stroke-linecap:round;stroke-dasharray:.09 .91;opacity:0;transition:opacity .4s}
+.rgp{fill:none;stroke:#bdf2ea;stroke-width:1;stroke-linecap:round;stroke-dasharray:.09 .91;opacity:0;transition:opacity .4s}
 .grw{fill:none;stroke:#2fb3a8;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .5s,stroke-dashoffset 0s .5s}
 .grf{opacity:0;transition:opacity .5s}
 .hub{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.72);opacity:.28;filter:grayscale(1);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s}
@@ -182,12 +183,13 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
 .hero .lead{font-size:1.16rem;max-width:36ch;color:#d2ccc0}
 .hero .acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
 .hero .note{color:#b3ada1;font-size:.95rem}
-.ring{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 0 44px rgba(47,179,168,.3))}
-.ring svg{width:100%;height:100%;display:block}
+.ring{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.ring::before{content:"";position:absolute;inset:4.5%;border-radius:50%;box-shadow:0 0 60px -6px rgba(47,179,168,.45)}
+.ring .sweep{position:absolute;inset:4.545%;border-radius:50%;background:conic-gradient(from 0deg,rgba(47,179,168,0) 0deg,rgba(47,179,168,.9) 250deg,#8fe9df 350deg,rgba(47,179,168,0) 360deg);-webkit-mask:radial-gradient(closest-side,transparent 83.5%,#000 84.5%);mask:radial-gradient(closest-side,transparent 83.5%,#000 84.5%);animation:spin 9s linear infinite;will-change:transform}
+.ring svg{position:relative;width:100%;height:100%;display:block}
 .ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring .mid>div{width:100%}
-.ring .mid b{color:var(--hi);display:block;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;line-height:1;letter-spacing:.08em}
+.ring .mid b{display:block;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;line-height:1;letter-spacing:.08em}
 .ring .mid span{color:var(--muted);font-size:.9rem;display:block;max-width:60%;margin:2px auto 0;line-height:1.25}
-.ring .spin{transform-origin:50% 50%;animation:spin 46s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sec{display:flex;flex-direction:column;gap:16px;padding-top:14px}
 .sec>p{color:var(--muted);max-width:62ch}
@@ -231,15 +233,15 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
 .cardl:hover,.dom:hover{transform:translateY(-3px);border-color:rgba(47,179,168,.45);box-shadow:0 18px 40px -26px rgba(47,179,168,.7)}
 .rv.pre{opacity:.25;transform:translateY(26px)}
 .rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:720px;width:100%;margin:6px auto 0}
-.tier{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 14%;background:linear-gradient(180deg,var(--raise),var(--surface));color:var(--ink);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.tier b{font-weight:800;font-size:clamp(.82rem,2.6vw,1.05rem);line-height:1.2}
+.pyr{display:flex;flex-direction:column;gap:6px;max-width:720px;width:100%;margin:6px auto 0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tier{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:68px;background:linear-gradient(180deg,var(--raise),var(--surface));color:var(--ink);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tier b{font-weight:800;font-size:clamp(.8rem,2.5vw,1.05rem);line-height:1.2}
 .tier small{color:var(--muted);font-size:.78rem}
-.t1{width:36%;clip-path:polygon(50% 0,50% 0,100% 100%,0 100%);min-height:84px;justify-content:flex-end;padding:8px 4% 10px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:var(--accent-ink)}
-.t2{width:52%;clip-path:polygon(15.4% 0,84.6% 0,100% 100%,0 100%);background:linear-gradient(180deg,#1a474b,#14373a)}
-.t3{width:68%;clip-path:polygon(11.8% 0,88.2% 0,100% 100%,0 100%);background:linear-gradient(180deg,#16393d,#112a2d)}
-.t4{width:84%;clip-path:polygon(9.5% 0,90.5% 0,100% 100%,0 100%);background:linear-gradient(180deg,#112a2d,#141a22)}
-.t5{width:100%;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.t1{height:104px;justify-content:flex-end;padding-bottom:10px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:var(--accent-ink)}
+.t2{background:linear-gradient(180deg,#1a474b,#14373a)}
+.t3{background:linear-gradient(180deg,#16393d,#112a2d)}
+.t4{background:linear-gradient(180deg,#112a2d,#141a22)}
+@media (max-width:560px){.t3 b{max-width:9.5em}}
 .rv.pre .tier{opacity:0;transform:translateY(22px)}
 .t5{transition-delay:0s}.t4{transition-delay:.14s}.t3{transition-delay:.28s}.t2{transition-delay:.42s}.t1{transition-delay:.62s}
 .navrow{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
@@ -326,7 +328,7 @@ const lvC={good:'#4fd08a',warn:'#f0b451',crit:'#ff8a7e'};
 function chrome(){const land=step<0;document.body.classList.toggle('landing',land);
   $('barwrap').hidden=land;$('back').hidden=true;$('topcta').hidden=!land;$('wholink').hidden=!land;
   $('bar').style.width=(Math.max(0,step)/LAST*100)+'%'}
-function ringSvg(){const R=92,C=2*Math.PI*R,g=10,seg=C/6-g;return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#232b37" stroke-width="16"/><g class="spin"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#2fb3a8" stroke-width="16" stroke-linecap="round" stroke-dasharray="${seg.toFixed(1)} ${g}"/></g><circle cx="110" cy="110" r="70" fill="none" stroke="#2fb3a8" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="2 5"/></svg>`}
+function ringSvg(){return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" fill="none" stroke="#2fb3a8" stroke-opacity=".28" stroke-width="16"/><circle cx="110" cy="110" r="70" fill="none" stroke="#2fb3a8" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="2 5"/></svg><div class="sweep"></div>`}
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 /* the eight parts of the picture: where each one drifts when apart (sx,sy,r) and where it sits on the ring (cx,cy) */
 const ND=[['תקציב',26,24,-8],['חיסכון',68,18,6],['פנסיה',84,38,-5],['ביטוחים',80,66,7],['הלוואות',58,86,-6],['משכנתא',30,74,9],['נדל״ן',14,48,-8],['השקעות',44,27,5]]
@@ -344,8 +346,9 @@ function landing(){return `
   <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
     <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר, הקצין שמבין בכסף: תזרים, חסכונות, פנסיה, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
+    <p class="proof"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>מאות לקוחות</b> כבר נהנים מתכנון פיננסי אצלנו</span></p>
     <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="note" style="margin-top:12px">שמונה שאלות, חצי דקה, רק ללחוץ. בסוף מקבלים ציון ראשוני.</p></div>
-    <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#e6d3a3"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGI</b></div></div></div></div></section>
+    <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#ece7db"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGI</b></div></div></div></div></section>
   <div class="growthwrap"><svg class="growth" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8" stop-opacity=".22"/><stop offset="1" stop-color="#2fb3a8" stop-opacity="0"/></linearGradient></defs><path class="ga" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28 L1000,300 L0,300 Z" fill="url(#gfill)"/><path class="gl" pathLength="1" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28" fill="none" stroke="#2fb3a8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
   <div class="ticker" aria-hidden="true"><div class="tk">${Array(2).fill(['תקציב','תזרים','כרית ביטחון','חיסכון','פנסיה','השתלמות','משכנתא','נדל״ן','השקעות','צמיחה']).flat().map(w=>`<span>${w}</span>`).join('')}</div></div>
   <section class="sec rv"><h2>הכול מתחבר <em>לדבר אחד</em></h2><p>כל מה שרץ בשורה למעלה הוא חלק מאותה מערכת. ככה זה נראה כשמחברים אותו.</p>
@@ -365,20 +368,20 @@ function landing(){return `
     <div class="ourstory"><h3>הסיפור שלנו הוא <em>שותפות</em></h3>
       <div class="duo">
         <div><span class="stk">דן</span><b>כסף הוא החיים שלו, מאז ומתמיד.</b><p>מגיל צעיר דן מתעסק בפיננסים ובמניות, ותמיד היה זה שעושה סדר בכסף לחברים שלו.</p></div>
-        <div><span class="stk">גיא</span><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b><p>עשור שלם גיא החזיר לאנשים כסף מהשקעות נדל״ן שכשלו. היום הוא עושה בדיוק את ההפך: מסתכל על נדל״ן כהשקעה בצורה הוליסטית, ומחבר אותו לשאר הכסף.</p></div>
+        <div><span class="stk">גיא</span><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b><p>עשור שלם גיא החזיר לאנשים כסף מהשקעות נדל״ן שכשלו. היום הוא עושה בדיוק את ההפך: מסתכל על נדל״ן כהשקעה בצורה הוליסטית, ומחבר אותו לכל עולם הפיננסים.</p></div>
       </div><svg class="merge" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8"/><stop offset="1" stop-color="#e6d3a3"/></linearGradient></defs><path d="M75,0 C75,13 50,7 50,20" stroke="url(#mg)"/><path d="M25,0 C25,13 50,7 50,20" stroke="url(#mg)"/></svg>
-      <div class="tog"><span class="stk">יחד</span><b>הכול התחיל מעסקה אחת.</b><p>דן הגיע לעשות עסקת נדל״ן אצל גיא. הערכים, האמונות והאנרגיה התחברו מיד, והחלטנו לחבר את «נדל״ן למתחילים» לכל עולם הפיננסים. ככה נולדה DGI.</p></div>
+      <div class="tog"><span class="stk">יחד</span><b>הכול התחיל מעסקה אחת.</b><p>דן הגיע לעשות עסקת נדל״ן אצל גיא. הערכים, האמונות והאנרגיה התחברו מיד, והחלטנו לחבר את «נדל״ן למתחילים» ואת התכנון הפיננסי לבית אחד. ככה נולדה DGI.</p></div>
       <p class="whogo"><span>אז אנחנו כבר מוכנים לצאת לדרך. <em>ואתם?</em></span><button type="button" class="pill-btn cta" data-start>יוצאים לדרך ←</button></p></div>
     <div class="founders">
       <article class="fcard"><div class="fhead"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480" loading="lazy"></div><div><h3>דן קציר</h3><p class="role">מייסד ומנכ״ל DGI · הקצין שמבין בכסף</p></div></div>
         <div class="facts"><span>רב-סרן, חטיבת גבעתי</span><span>10 שנים בצה״ל</span><span>מפקד פלוגה וקצין אג״ם במלחמה</span><span>עשרות לקוחות</span><span>משפטים, אוניברסיטת רייכמן</span></div>
         <div class="track" aria-label="המסלול של דן">${['מפקד כיתה','מפקד מחלקה','סגן מפקד פלוגה','מפקד פלוגה','קצין אג״ם','רל״ש ראש אמ״ץ','סמנכ״ל נדל״ן למתחילים','מייסד ומנכ״ל DGI'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
-        <p><b>מייסד ומנכ״ל DGI.</b> מגיל צעיר הוא חי פיננסים ומניות, משקיע בעצמו בנדל״ן ובשוק ההון, ותמיד היה זה שעושה סדר בכסף לחברים. עשר שנים שירת בצה״ל, בחטיבת גבעתי, בתפקידים מבצעיים ובהכשרות: ממפקד כיתה ועד מפקד פלוגה וקצין אג״ם. בשבעה באוקטובר נלחם בכפר עזה, ובמלחמה שירת כמפקד פלוגה וכקצין אג״ם. את השירות סיים בדרגת רב-סרן, כרל״ש ראש אמ״ץ, בעבודה מול הדרג המדיני ועם תקציבים ואירועים בהיקף של מיליארדים. סטודנט מצטיין למשפטים באוניברסיטת רייכמן, ומשלים ב‑BDO את הלימודים לרישיון ניהול תיקי השקעות ולרישוי בביטוח, גמל, השתלמות ופנסיה. עד היום ליווה עשרות לקוחות, בעסקאות ובהחלטות פיננסיות בהיקף של עשרות מיליוני שקלים: תקציב משפחתי, בניית הון, סדר בהשקעות ואיתור עסקאות נדל״ן. במקור מלהבים, היום בתל אביב.</p>
+        <p><b>כסף הוא התחביב שלו מגיל צעיר:</b> מניות, נדל״ן, ולעשות סדר לחברים. עשר שנים בצה״ל, ממפקד כיתה בגבעתי ועד רל״ש ראש אמ״ץ, כולל לחימה בכפר עזה בשבעה באוקטובר ועבודה עם תקציבים של מיליארדים. היום הוא סטודנט מצטיין למשפטים ברייכמן, משלים לימודי רישוי ב‑BDO, וכבר ליווה עשרות לקוחות בהחלטות של עשרות מיליוני שקלים.</p>
         <p class="fq"><small>המטרה</small>לשנות את הדרך שבה אנשים מסתכלים על הכסף שלהם.</p></article>
       <article class="fcard"><div class="fhead"><div class="ph"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" loading="lazy"></div><div><h3>עו״ד גיא סרוסי</h3><p class="role">שותף מייסד ב‑DGI · מנכ״ל נדל״ן למתחילים</p></div></div>
         <div class="facts"><span>עורך דין</span><span>תואר ראשון ושני, אוניברסיטת רייכמן</span><span>15 קבוצות רוכשים</span><span>מעל 600 מיליון ₪ בעסקאות</span><span>מאות לקוחות</span></div>
         <div class="track" aria-label="הדרך של גיא">${['תואר ראשון במשפטים','תואר שני, רייכמן','התמחות במשרד גדול','הקמת משרד עורכי דין','פרשות העוקץ','הקמת קהילת נדל״ן למתחילים','קבוצות רוכשים','מנכ״ל נדל״ן למתחילים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
-        <p><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b> גיא התחיל כעורך דין: תואר ראשון במשפטים ותואר שני באוניברסיטת רייכמן, התמחות באחד המשרדים הגדולים בארץ, ואז משרד משלו. במשך עשור הוא ליווה אנשים שנפגעו מהשקעות נדל״ן שכשלו. בפרשות העוקץ ובקריסות הקבלנים הגדולות בישראל המשרד שלו החזיר ללקוחות מאות מיליוני שקלים. מהמקום הזה הקים את «נדל״ן למתחילים», קהילה ואקדמיה שמלמדות לעשות נדל״ן בביטחון, והיום הוא מוביל קבוצות רוכשים עם ערבות בנקאית לכסף: 15 קבוצות ומעל 600 מיליון ₪ בעסקאות בארבע השנים האחרונות. מאות לקוחות כבר נהנו מהתכנון הפיננסי שלו ומהדרך שבה הוא מסתכל על עסקת נדל״ן: כחלק מכל הכסף שלכם, ולא כעסקה שעומדת לבד.</p>
+        <p><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b> כעורך דין, המשרד של גיא החזיר מאות מיליוני שקלים לאנשים שנפגעו בפרשות העוקץ ובקריסות הקבלנים. מהניסיון הזה הקים את קהילת «נדל״ן למתחילים», ומאז הוביל 15 קבוצות רוכשים עם ערבות בנקאית לכסף, בעסקאות של מעל 600 מיליון ₪. מאות לקוחות כבר נהנים מהתכנון הפיננסי שלו.</p>
         <p class="fq"><small>במילים שלו</small>התחלתי מלתקן ולהחזיר כספים לרוכשים שנעקצו. היום אני מייצר את ההזדמנויות.</p></article>
     </div></section>
   <section class="sec rv"><h2>למי זה מתאים</h2><div class="grid3">
