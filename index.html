@@ -88,6 +88,9 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,19
 .who{scroll-margin-top:16px}
 .whointro{font-size:clamp(1.06rem,2.7vw,1.24rem);color:#c9dad6;max-width:72ch;line-height:1.55}
 .whointro b{color:var(--ink);font-weight:800}
+.whointro p+p{margin-top:.75em}
+.whogo{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;color:var(--ink);font-weight:900;font-size:1.18em}
+.whogo em{font-style:normal;color:var(--accent)}
 .founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
 .fcard{border:1px solid rgba(34,195,166,.28);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(420px 220px at 100% 0,rgba(34,195,166,.13),transparent 66%),linear-gradient(180deg,var(--raise),var(--surface))}
 .fhead{display:flex;gap:16px;align-items:center}
@@ -339,7 +342,10 @@ function landing(){return `
       <div class="ssteps"><p class="shint"><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg>לחצו על 1, 2 או 3 כדי לעבור בין השלבים</p>${[['היום: כל דבר מנוהל בנפרד','התקציב בבנק, הפנסיה אצל הסוכן, ההלוואות וההשקעות כל אחת לחוד.'],['מחברים הכול לתמונה אחת','ממפים את כל החלקים ורואים איך כל אחד משפיע על האחרים.'],['ואז הכסף עובד יחד, וצומח','תוכנית אחת, שבה כל שקל יודע מה התפקיד שלו.']].map((x,i)=>`<button type="button" class="sstep${i?'':' on'}" data-ph="${i}" aria-pressed="${i?'false':'true'}"><span class="n">${i+1}</span><b>${x[0]}</b><small>${x[1]}</small><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg></button>`).join('')}</div>
     </div></section>
   <section class="sec rv who" id="who"><h2>מי <em>אנחנו</em></h2>
-    <p class="whointro"><b>הקמנו את DGI כי ראינו את זה שוב ושוב:</b> התקציב מנוהל במקום אחד, הפנסיה במקום אחר, ההלוואות, ההשקעות והנדל״ן כל אחד לחוד, ואף אחד לא מסתכל על התמונה כולה. אנחנו מסתכלים על הכסף אחרת: ראייה של 360 מעלות, שבה כל החלקים עובדים יחד, עם תוכנית אחת.</p>
+    <div class="whointro"><p><b>DGI הוקמה על ידי דן קציר וגיא סרוסי.</b> המטרה: לשנות את איך שאתם חושבים ומתנהלים עם הכסף שלכם.</p>
+      <p>תחשבו על זה: אף אחד לא לימד אותנו איך להתנהל עם כסף. אין שיעור כזה בשום מקום, ולרוב המקום היחיד שאנחנו שואבים ממנו מידע הוא המשפחה הגרעינית. הגיע הזמן לשנות את זה.</p>
+      <p>בדיוק בשביל זה אנחנו כאן: לחבר את כל הנקודות שאף פעם לא חיברתם.</p>
+      <p class="whogo"><span>אז אנחנו כבר מוכנים לצאת לדרך. <em>ואתם?</em></span><button type="button" class="pill-btn cta" data-start>יוצאים לדרך ←</button></p></div>
     <div class="founders">
       <article class="fcard"><div class="fhead"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480" loading="lazy"></div><div><h3>דן קציר</h3><p class="role">מייסד ומנכ״ל DGI · הקצין שמבין בכסף</p></div></div>
         <div class="facts"><span>רב-סרן, חטיבת גבעתי</span><span>10 שנים בצה״ל</span><span>עשרות לקוחות</span><span>משפטים, אוניברסיטת רייכמן</span></div>
