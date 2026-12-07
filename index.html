@@ -58,7 +58,10 @@ p{margin:0}
 .skip{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:10px;align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld>span{font-size:.88rem;font-weight:500;color:var(--muted)}
-input[type=text],input[type=tel]{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;width:100%;font-size:1.12rem;font-weight:500}
+textarea{resize:vertical;min-height:76px;line-height:1.4}
+textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,195,166,.18)}
+textarea::placeholder{color:#5f7771}
+input[type=text],input[type=tel],textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;width:100%;font-size:1.12rem;font-weight:500}
 input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,195,166,.18)}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
 .consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent)}
@@ -100,7 +103,7 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,19
 .stage{position:relative;direction:ltr;aspect-ratio:1;width:100%;max-width:440px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(closest-side,rgba(34,195,166,.13),transparent 72%),linear-gradient(180deg,var(--raise),var(--surface))}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .orbit{position:absolute;inset:0;animation:spin 46s linear infinite paused}
-.nd{position:absolute;left:var(--sx);top:var(--sy);transform:translate(-50%,-50%) rotate(var(--r));transition:left 1.3s cubic-bezier(.3,.7,.2,1),top 1.3s cubic-bezier(.3,.7,.2,1),transform 1.3s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--d)*45ms)}
+.nd{position:absolute;left:var(--sx);top:var(--sy);transform:translate(-50%,-50%) rotate(var(--r));transition:left 1s cubic-bezier(.3,.7,.2,1),top 1s cubic-bezier(.3,.7,.2,1),transform 1s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--d)*35ms)}
 .nd>span{display:block;animation:spin 46s linear infinite reverse paused}
 .nd b{display:block;direction:rtl;white-space:nowrap;font-weight:800;font-size:.86rem;line-height:1;padding:9px 12px;border-radius:99px;background:#0c1b18;border:1px dashed #2c4741;color:var(--muted);transition:color .6s,border-color .6s,background .6s,box-shadow .6s;animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--d)*-.45s)}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -116,9 +119,9 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,19
 .p2 .nd,.p3 .nd{left:var(--cx);top:var(--cy);transform:translate(-50%,-50%)}
 .p2 .nd b,.p3 .nd b{animation:none;color:var(--ink);border:1px solid rgba(34,195,166,.6);background:#10302b}
 .p3 .nd b{box-shadow:0 0 18px -4px rgba(34,195,166,.75)}
-.p2 .ln,.p3 .ln{stroke-dashoffset:0;opacity:.5;transition:stroke-dashoffset .7s ease calc(1s + var(--d)*70ms),opacity .2s linear 1s}
-.p2 .rg,.p3 .rg{stroke-dashoffset:0;opacity:.55;transition:stroke-dashoffset 1.3s ease 1.1s,opacity .2s linear 1.1s}
-.p2 .hub,.p3 .hub{transform:translate(-50%,-50%);opacity:1;filter:none;transition-delay:.9s}
+.p2 .ln,.p3 .ln{stroke-dashoffset:0;opacity:.5;transition:stroke-dashoffset .6s ease calc(.7s + var(--d)*55ms),opacity .2s linear .7s}
+.p2 .rg,.p3 .rg{stroke-dashoffset:0;opacity:.55;transition:stroke-dashoffset 1.1s ease .8s,opacity .2s linear .8s}
+.p2 .hub,.p3 .hub{transform:translate(-50%,-50%);opacity:1;filter:none;transition-delay:.6s}
 .p3 .hub{transform:translate(-50%,-50%) scale(1.08);transition-delay:0s;filter:drop-shadow(0 0 22px rgba(34,195,166,.75))}
 .p3 .hub i{animation:ripple 2.4s ease-out infinite}.p3 .hub i+i{animation-delay:1.2s}
 @keyframes ripple{from{transform:scale(1);opacity:.7}to{transform:scale(2.5);opacity:0}}
@@ -129,7 +132,13 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,19
 .p3 .grw{stroke-dashoffset:0;opacity:.55;transition:stroke-dashoffset 1.8s ease .3s,opacity .3s linear .3s}
 .p3 .grf{opacity:1;transition:opacity 1.4s ease 1.2s}
 .ssteps{display:flex;flex-direction:column;gap:10px}
-.sstep{font:inherit;color:inherit;text-align:start;cursor:pointer;position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px 16px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);transition:border-color .4s,background .4s}
+.shint{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;font-size:1rem}
+.shint .cur{flex:none;animation:tap 1.8s ease-in-out infinite}
+.sstep .cur{grid-column:3;grid-row:1/span 2;color:var(--accent);opacity:.85;animation:tap 1.8s ease-in-out infinite}
+.sstep.on .cur{opacity:0;animation:none}
+.sstep:hover{border-color:rgba(34,195,166,.5)}
+@keyframes tap{0%,100%{transform:none}50%{transform:translate(-3px,-3px) scale(.9)}}
+.sstep{font:inherit;color:inherit;text-align:start;cursor:pointer;position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);transition:border-color .4s,background .4s}
 .sstep .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.95rem;border:1px solid var(--line);color:var(--muted);transition:background .4s,color .4s,border-color .4s}
 .sstep b{font-weight:800;font-size:1.06rem;line-height:1.25;color:var(--muted);transition:color .4s}
 .sstep small{grid-column:2;color:var(--muted);font-size:.9rem;line-height:1.4}
@@ -238,7 +247,7 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
 .rowd p{color:var(--muted);font-size:.92rem}
 .good{color:var(--good)}.warn{color:var(--warn)}.crit{color:var(--crit)}
 .fine{font-size:.82rem;color:var(--muted);text-align:center}
-@media (prefers-reduced-motion:reduce){.bar i,.opt,.gauge .arc,.rowd .t i{transition:none}main.in-f,main.in-b,.ring .spin,.btn.pulse,.tk,.flowline i,.hero h1,.hero .lead,.hero .acts,.hero .note,.hero .free,.ring .mark rect{animation:none}.growth .gl,.ring .mark polyline{animation:none;stroke-dashoffset:0}.growth .ga{animation:none;opacity:1}.rv,.rv.pre{transition:none;opacity:1;transform:none}.rv.pre .tier{opacity:1;transform:none}.tier{transition:none}.orbit,.nd>span,.nd b,.pl,.rgp,.hub i,.sstep.on::after{animation:none!important}.nd,.ln,.rg,.grw,.grf,.hub{transition:none!important}.sstep.on::after{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.bar i,.opt,.gauge .arc,.rowd .t i{transition:none}main.in-f,main.in-b,.ring .spin,.btn.pulse,.tk,.flowline i,.hero h1,.hero .lead,.hero .acts,.hero .note,.hero .free,.ring .mark rect{animation:none}.growth .gl,.ring .mark polyline{animation:none;stroke-dashoffset:0}.growth .ga{animation:none;opacity:1}.rv,.rv.pre{transition:none;opacity:1;transform:none}.rv.pre .tier{opacity:1;transform:none}.tier{transition:none}.orbit,.nd>span,.nd b,.pl,.rgp,.hub i,.sstep.on::after,.cur{animation:none!important}.nd,.ln,.rg,.grw,.grf,.hub{transition:none!important}.sstep.on::after{transform:scaleX(1)}}
 </style>
 </head>
 <body class="landing">
@@ -269,22 +278,21 @@ const Q=[
  {k:'ms',lbl:'מצב משפחתי',q:'מה המצב המשפחתי?',c:2,o:[['רווק/ה'],['בזוגיות'],['נשוי/אה'],['גרוש/ה']]},
  {k:'k',lbl:'ילדים',q:'כמה ילדים יש לכם?',c:2,o:[['אין',0],['1',1],['2',2],['3',3],['4 ומעלה',4]]},
  {k:'w',lbl:'תעסוקה',q:'במה אתם עובדים?',c:1,o:[['שכיר/ה'],['עצמאי/ת'],['בעל/ת חברה'],['קבע / כוחות הביטחון'],['סטודנט/ית']]},
- {k:'i1',lbl:'הכנסה חודשית נטו',q:'כמה כסף נכנס לבית בחודש?',sub:'כל המשכורות וההכנסות יחד, נטו: מה שנכנס בפועל לבנק. בשקלים.',c:2,o:[['עד 8,000',6000],['8 עד 12 אלף',10000],['12 עד 18 אלף',15000],['18 עד 25 אלף',21500],['25 עד 35 אלף',30000],['מעל 35 אלף',40000]]},
- {k:'ex',lbl:'הוצאה חודשית',q:'וכמה כסף יוצא בחודש, הכול כולל הכול?',sub:'כל הוצאות הבית יחד: שכר דירה או משכנתא, החזרי הלוואות, אוכל, רכב, ילדים וכל השאר. בשקלים.',c:2,o:[['עד 6,000',5000],['6 עד 10 אלף',8000],['10 עד 15 אלף',12500],['15 עד 20 אלף',17500],['20 עד 30 אלף',25000],['מעל 30 אלף',35000]]},
- {k:'od',lbl:'מצב העו״ש',q:'איך נראה העו״ש ברוב החודשים?',c:1,o:[['במינוס'],['סביב האפס'],['בפלוס']]},
- {k:'lq',lbl:'חסכונות והשקעות',q:'כמה כסף יש לכם בצד?',sub:'חסכונות והשקעות יחד, בשקלים. בלי פנסיה.',c:2,o:[['אין כרגע',0],['עד 50 אלף',25000],['50 עד 150 אלף',100000],['150 עד 400 אלף',275000],['400 אלף עד מיליון',700000],['מעל מיליון',1500000]]},
+ {k:'i1',lbl:'הכנסה חודשית נטו',q:'מה ההכנסות שלכם בחודש?',sub:'כל המשכורות וההכנסות יחד, נטו: מה שנכנס בפועל לבנק. בשקלים.',c:2,o:[['עד 8,000',6000],['8 עד 12 אלף',10000],['12 עד 18 אלף',15000],['18 עד 25 אלף',21500],['25 עד 35 אלף',30000],['מעל 35 אלף',40000]]},
+ {k:'ex',lbl:'הוצאה חודשית',q:'ומה ההוצאות שלכם בחודש, כולל הכול?',sub:'כל הוצאות הבית יחד: שכר דירה או משכנתא, החזרי הלוואות, אוכל, רכב, ילדים וכל השאר. בשקלים.',c:2,o:[['עד 6,000',5000],['6 עד 10 אלף',8000],['10 עד 15 אלף',12500],['15 עד 20 אלף',17500],['20 עד 30 אלף',25000],['מעל 30 אלף',35000]]},
+ {k:'lq',lbl:'חסכונות והשקעות',q:'מה החסכונות שלכם, כולל הכול?',sub:'כל הכסף שיש לכם בצד, יחד: עו״ש, פיקדונות וחסכונות, קרנות השתלמות, קופות גמל, מניות והשקעות אחרות. בלי פנסיה ובלי שווי של דירה. בשקלים.',c:2,o:[['אין כרגע',0],['עד 50 אלף',25000],['50 עד 150 אלף',100000],['150 עד 400 אלף',275000],['400 אלף עד מיליון',700000],['מעל מיליון',1500000]]},
  {k:'hs',lbl:'מגורים',q:'איפה אתם גרים היום?',c:1,o:[['בדירה בבעלותנו'],['בשכירות'],['אצל ההורים / אחר']]}
 ];
-const GOALS=['לצאת מהמינוס','לדעת מה לעשות עם הכסף','דירה ראשונה','דירה להשקעה','לבנות חיסכון','שקט כלכלי'];
+const GOALS=['לצאת מהמינוס','לדעת מה לעשות עם הכסף','דירה ראשונה','דירה להשקעה','לבנות חיסכון','תוכנית ארוכת טווח ליצירת עושר'];
 const LAST=Q.length+1;
-const A={},goals=new Set();let name='',phone='',agree=false,step=-1,busy=false;
+const A={},goals=new Set();let name='',phone='',free='',agree=false,step=-1,busy=false;
 
 /* ---- preliminary score: three things the answers can actually support ---- */
 function score(){
   const v=k=>A[k]&&typeof A[k][1]==='number'?A[k][1]:null,inc=v('i1'),ex=v('ex'),sv=v('lq'),rp=v('lp'),od=A.od?A.od[0]:'';
   const rows=[];
   if(inc!==null&&ex!==null){const r=(inc-ex-(rp||0))/inc;let s=r>=.2?100:r>=.1?75:r>=0?50:20;if(od==='במינוס')s=Math.min(s,35);else if(od==='סביב האפס')s=Math.min(s,60);
-    rows.push({l:'תזרים חודשי',s,t:s>=75?'נשאר לכם כסף בסוף החודש. השאלה היא לאן הוא הולך.':s>=50?'החודש נסגר בקושי. יש מקום לפנות עודף.':'יוצא יותר ממה שנכנס, או שהעו״ש במינוס. זה הדבר הראשון שנסדר.'})}
+    rows.push({l:'תזרים חודשי',s,t:s>=75?'נשאר לכם כסף בסוף החודש. השאלה היא לאן הוא הולך.':s>=50?'החודש נסגר בקושי. יש מקום לפנות עודף.':'יוצא יותר ממה שנכנס. זה הדבר הראשון שנסדר.'})}
   else if(od){const s=od==='בפלוס'?75:od==='סביב האפס'?50:25;rows.push({l:'תזרים חודשי',s,t:s>=75?'העו״ש בפלוס ברוב החודשים.':s>=50?'העו״ש סביב האפס. יש מקום לפנות עודף.':'העו״ש במינוס ברוב החודשים. זה הדבר הראשון שנסדר.'})}
   if(sv!==null&&ex!==null){const m=sv/Math.max(1,ex+(rp||0));const s=m>=6?100:m>=3?80:m>=1?50:20;
     rows.push({l:'כרית ביטחון',s,t:s>=80?'יש לכם כרית לכמה חודשים. אפשר לחשוב מה עושים עם היתר.':s>=50?'יש כרית, אבל היא קצרה משלושה חודשים.':'כמעט אין כסף בצד למקרה של הפתעה.'})}
@@ -305,18 +313,18 @@ const ND=[['תקציב',26,24,-8],['חיסכון',68,18,6],['פנסיה',84,38,-
   .map((n,i)=>{const a=(-90+i*45)*Math.PI/180;return {t:n[0],sx:n[1],sy:n[2],r:n[3],cx:+(50+36*Math.cos(a)).toFixed(2),cy:+(50+36*Math.sin(a)).toFixed(2)}});
 let sceneT=null,sceneIO=null;
 function scene(){clearTimeout(sceneT);if(sceneIO){sceneIO.disconnect();sceneIO=null}
-  const el=$('scene');if(!el)return;const D=[3400,4200,6000],steps=[...el.querySelectorAll('.sstep')];let p=0,on=false;
+  const el=$('scene');if(!el)return;const D=[2000,3600,5600],steps=[...el.querySelectorAll('.sstep')];let p=0,on=false;
   const set=n=>{p=n;el.style.setProperty('--dur',D[n]+'ms');el.className='scene p'+(n+1);steps.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n?'true':'false')})};
   const tick=()=>{sceneT=setTimeout(()=>{set((p+1)%3);tick()},D[p])};
   steps.forEach((b,i)=>b.addEventListener('click',()=>{clearTimeout(sceneT);set(i);if(!RM&&on)tick()}));
   if(RM){set(2);return}
   if(!('IntersectionObserver' in window)){on=true;tick();return}
-  sceneIO=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;set(0);tick()}else if(!v&&on){on=false;clearTimeout(sceneT)}},{threshold:.2});sceneIO.observe(el)}
+  sceneIO=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;set(0);tick()}else if(!v&&on){on=false;clearTimeout(sceneT)}},{threshold:.05});sceneIO.observe(el)}
 function landing(){return `
   <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
     <p class="lead">צ'ק-אפ פיננסי אישי עם דן קציר, הקצין שמבין בכסף: תזרים, חסכונות, פנסיה, הלוואות ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
-    <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="note" style="margin-top:12px">תשע שאלות, חצי דקה, רק ללחוץ. בסוף מקבלים ציון ראשוני.</p></div>
+    <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="note" style="margin-top:12px">שמונה שאלות, חצי דקה, רק ללחוץ. בסוף מקבלים ציון ראשוני.</p></div>
     <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#eaf4f1"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#22c3a6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#22c3a6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGI</b></div></div></div></div></section>
   <div class="growthwrap"><svg class="growth" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c3a6" stop-opacity=".22"/><stop offset="1" stop-color="#22c3a6" stop-opacity="0"/></linearGradient></defs><path class="ga" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28 L1000,300 L0,300 Z" fill="url(#gfill)"/><path class="gl" pathLength="1" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28" fill="none" stroke="#22c3a6" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
   <div class="ticker" aria-hidden="true"><div class="tk">${Array(2).fill(['תקציב','תזרים','כרית ביטחון','חיסכון','פנסיה','השתלמות','משכנתא','נדל״ן','השקעות','צמיחה']).flat().map(w=>`<span>${w}</span>`).join('')}</div></div>
@@ -328,19 +336,19 @@ function landing(){return `
           ${ND.map((n,i)=>`<div class="nd" style="--d:${i};--sx:${n.sx}%;--sy:${n.sy}%;--r:${n.r}deg;--cx:${n.cx}%;--cy:${n.cy}%"><span><b>${n.t}</b></span></div>`).join('')}</div>
         <div class="hub" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 48 48"><use href="#coin"/></svg></div>
       </div>
-      <div class="ssteps">${[['היום: כל דבר מנוהל בנפרד','התקציב בבנק, הפנסיה אצל הסוכן, ההלוואות וההשקעות כל אחת לחוד.'],['מחברים הכול לתמונה אחת','ממפים את כל החלקים ורואים איך כל אחד משפיע על האחרים.'],['ואז הכסף עובד יחד, וצומח','תוכנית אחת, שבה כל שקל יודע מה התפקיד שלו.']].map((x,i)=>`<button type="button" class="sstep${i?'':' on'}" data-ph="${i}" aria-pressed="${i?'false':'true'}"><span class="n">${i+1}</span><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>
+      <div class="ssteps"><p class="shint"><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg>לחצו על 1, 2 או 3 כדי לעבור בין השלבים</p>${[['היום: כל דבר מנוהל בנפרד','התקציב בבנק, הפנסיה אצל הסוכן, ההלוואות וההשקעות כל אחת לחוד.'],['מחברים הכול לתמונה אחת','ממפים את כל החלקים ורואים איך כל אחד משפיע על האחרים.'],['ואז הכסף עובד יחד, וצומח','תוכנית אחת, שבה כל שקל יודע מה התפקיד שלו.']].map((x,i)=>`<button type="button" class="sstep${i?'':' on'}" data-ph="${i}" aria-pressed="${i?'false':'true'}"><span class="n">${i+1}</span><b>${x[0]}</b><small>${x[1]}</small><svg class="cur" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" fill="currentColor" fill-opacity=".25"/></svg></button>`).join('')}</div>
     </div></section>
   <section class="sec rv who" id="who"><h2>מי <em>אנחנו</em></h2>
     <p class="whointro"><b>הקמנו את DGI כי ראינו את זה שוב ושוב:</b> התקציב מנוהל במקום אחד, הפנסיה במקום אחר, ההלוואות, ההשקעות והנדל״ן כל אחד לחוד, ואף אחד לא מסתכל על התמונה כולה. אנחנו מסתכלים על הכסף אחרת: ראייה של 360 מעלות, שבה כל החלקים עובדים יחד, עם תוכנית אחת.</p>
     <div class="founders">
       <article class="fcard"><div class="fhead"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480" loading="lazy"></div><div><h3>דן קציר</h3><p class="role">מנכ״ל DGI · הקצין שמבין בכסף</p></div></div>
         <div class="facts"><span>רב-סרן, חטיבת גבעתי</span><span>10 שנים בצה״ל</span><span>עשרות לקוחות</span><span>משפטים, אוניברסיטת רייכמן</span></div>
-        <div class="track" aria-label="המסלול הצבאי">${['מפקד כיתה','מפקד מחלקה','סגן מפקד פלוגה','מפקד פלוגה','קצין אג״ם','רל״ש ראש אמ״ץ'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
+        <div class="track" aria-label="המסלול של דן">${['מפקד כיתה','מפקד מחלקה','סגן מפקד פלוגה','מפקד פלוגה','קצין אג״ם','רל״ש ראש אמ״ץ','סמנכ״ל נדל״ן למתחילים','מנכ״ל DGI'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
         <p><b>היום מנכ״ל DGI.</b> לפני כן עשר שנים בצה״ל, בחטיבת גבעתי, בתפקידים מבצעיים ובהכשרות: ממפקד כיתה ועד מפקד פלוגה וקצין אג״ם. בשבעה באוקטובר נלחם בכפר עזה. את השירות סיים בדרגת רב-סרן, כרל״ש ראש אמ״ץ, בעבודה מול הדרג המדיני ועם תקציבים ואירועים בהיקף של מיליארדים. משקיע בנדל״ן ובמניות כל החיים, סטודנט מצטיין למשפטים באוניברסיטת רייכמן, ומשלים ב‑BDO את הלימודים לרישיון ניהול תיקי השקעות ולרישוי בביטוח, גמל, השתלמות ופנסיה. עד היום ליווה עשרות לקוחות, בעסקאות ובהחלטות פיננסיות בהיקף של עשרות מיליוני שקלים: תקציב משפחתי, בניית הון, סדר בהשקעות ואיתור עסקאות נדל״ן. במקור מלהבים, היום בתל אביב.</p>
         <p class="fq"><small>המטרה</small>לשנות את הדרך שבה אנשים מסתכלים על הכסף שלהם.</p></article>
-      <article class="fcard"><div class="fhead"><div class="ph"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" loading="lazy"></div><div><h3>עו״ד גיא סרוסי</h3><p class="role">שותף מייסד · הנדל״ן של DGI</p></div></div>
-        <div class="facts"><span>עורך דין</span><span>מייסד «נדל״ן למתחילים»</span><span>15 קבוצות רוכשים</span><span>מעל 600 מיליון ₪ בעסקאות</span></div>
-        <div class="track" aria-label="הדרך של גיא">${['משרד עורכי דין','פרשות העוקץ וקריסות הקבלנים','נדל״ן למתחילים ו-Real Value','קבוצות רוכשים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
+      <article class="fcard"><div class="fhead"><div class="ph"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" loading="lazy"></div><div><h3>עו״ד גיא סרוסי</h3><p class="role">שותף מייסד · מנכ״ל נדל״ן למתחילים</p></div></div>
+        <div class="facts"><span>עורך דין</span><span>מנכ״ל ומייסד «נדל״ן למתחילים»</span><span>15 קבוצות רוכשים</span><span>מעל 600 מיליון ₪ בעסקאות</span></div>
+        <div class="track" aria-label="הדרך של גיא">${['סטודנט למשפטים','התמחות במשרד מוביל','הקמת משרד עורכי דין','מנכ״ל נדל״ן למתחילים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
         <p><b>השותף של דן, והאיש של הנדל״ן.</b> אחרי תואר שני באוניברסיטת רייכמן והתמחות באחד המשרדים הגדולים בארץ פתח משרד עורכי דין משלו. הוא ליווה נפגעים בפרשות העוקץ ובקריסות הקבלנים הגדולות בישראל, והמשרד שלו החזיר ללקוחות מאות מיליוני שקלים. ב‑2021 הקים את Real Value ואת האקדמיה «נדל״ן למתחילים», ומאז הוא מוביל קבוצות רוכשים עם ערבות בנקאית לכסף: 15 קבוצות, בעסקאות בהיקף של מעל 600 מיליון ₪ בארבע השנים האחרונות. ב‑DGI הוא מחבר את הנדל״ן לשאר הכסף: מתי נכס מתאים לתמונה הכלכלית שלכם, איך בודקים עסקה לפני שחותמים, ואיך מגיעים לעסקאות בתנאים של קבוצה.</p>
         <p class="fq"><small>במילים שלו</small>התחלתי מלתקן ולהחזיר כספים לרוכשים שנעקצו. היום אני מייצר את ההזדמנויות.</p></article>
     </div></section>
@@ -357,7 +365,7 @@ function landing(){return `
       <div class="tier t5"><b>תקציב ותזרים</b><small>כולל משכנתא והלוואות</small></div>
     </div></section>
   <section class="sec rv"><h2>איך זה עובד</h2><div class="flowline" aria-hidden="true"><i></i></div><div class="grid3">
-    <div class="cardl"><span class="n">01</span><h3>שאלון קצר</h3><p>תשע שאלות בלחיצה. בסוף מקבלים ציון ראשוני, עוד לפני הפגישה.</p></div>
+    <div class="cardl"><span class="n">01</span><h3>שאלון קצר</h3><p>שמונה שאלות בלחיצה. בסוף מקבלים ציון ראשוני, עוד לפני הפגישה.</p></div>
     <div class="cardl"><span class="n">02</span><h3>פגישת צ'ק-אפ, חינם</h3><p>עוברים יחד על המספרים ורואים את התמונה המלאה, כולל תחזית קדימה.</p></div>
     <div class="cardl"><span class="n">03</span><h3>תוכנית פעולה</h3><p>יוצאים עם דוח וצעדים ברורים. מי שרוצה ממשיך לליווי חודשי, מ-200 ₪ לחודש.</p></div></div></section>
   <section class="band rv"><div><h2>מוכנים לראות איפה אתם עומדים?</h2><p>חצי דקה עכשיו, פגישה ראשונה בלי עלות ובלי התחייבות.</p></div><button type="button" class="btn auto big" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></section>`}
@@ -382,6 +390,7 @@ function render(){
       <div class="navrow"><button type="button" class="skip" data-back>חזרה</button><span class="sep">|</span><button type="button" class="skip" id="skip">לא יודע/ת, דלגו</button></div>`;return}
   s.innerHTML=`<div><div class="count">שאלה אחרונה</div><h1>מה הכי חשוב לכם להשיג?</h1><p class="lead">אפשר לבחור כמה.</p></div>
     <div class="opts c2" role="group" aria-label="מטרות">${GOALS.map((g,i)=>`<button type="button" class="opt" data-g="${i}" aria-pressed="${goals.has(g)}"><span>${esc(g)}</span></button>`).join('')}</div>
+    <label class="fld"><span>משהו אחר? אפשר לכתוב במילים שלכם (לא חובה)</span><textarea id="fr" rows="2" maxlength="300" placeholder="למשל: לסגור הלוואות עד גיל 40">${esc(free)}</textarea></label>
     <label class="consent"><input type="checkbox" id="ok" ${agree?'checked':''}><span>אני מסכימ/ה שהפרטים שמילאתי יישמרו אצל דן קציר וישמשו להכנת פגישת הצ'ק-אפ בלבד.</span></label>
     <p class="err" id="err" hidden></p><a class="btn" id="send" href="#" target="_blank" rel="noopener" role="button">שליחה וקבלת הציון</a><div class="navrow"><button type="button" class="skip" data-back>חזרה</button></div>`;syncSend()}
 function go(n){const dir=n<step?-1:1,s=$('stage');step=Math.max(-1,Math.min(LAST,n));s.classList.remove('in-f','in-b');render();void s.offsetWidth;s.classList.add(dir<0?'in-b':'in-f');window.scrollTo(0,0);
@@ -392,8 +401,8 @@ function message(){const L=["שאלון צ'ק-אפ פיננסי",'שם: '+name];
   Q.forEach(q=>{const a=A[q.k];if(!a)return;
     if(a.length>1&&num(a[1])){const big=q.k!=='a'&&q.k!=='k',v=big?a[1].toLocaleString('en-US'):String(a[1]);L.push(q.lbl+': '+v+(v===a[0]?'':' (לפי הטווח: '+a[0]+')'))}
     else L.push(q.lbl+': '+a[0])});
-  if(goals.size)L.push('מטרה: '+[...goals].join(', '));const sc=score();if(sc)L.push('ציון ראשוני: '+sc.total);return L.join('\n')}
-function payload(){const t=k=>A[k]?A[k][0]:'',sc=score();return JSON.stringify({name,phone,age:t('a'),marital:t('ms'),kids:t('k'),work:t('w'),income:t('i1'),expenses:t('ex'),savings:t('lq'),repayments:t('lp'),housing:t('hs'),goal:[[...goals].join(', '),A.od?'עו״ש: '+A.od[0]:'',sc?'ציון ראשוני: '+sc.total:''].filter(Boolean).join(' | '),text:message()})}
+  if(goals.size)L.push('מטרה: '+[...goals].join(', '));const fr=free.replace(/\s+/g,' ').trim();if(fr)L.push('במילים שלהם: '+fr);const sc=score();if(sc)L.push('ציון ראשוני: '+sc.total);return L.join('\n')}
+function payload(){const t=k=>A[k]?A[k][0]:'',sc=score();return JSON.stringify({name,phone,age:t('a'),marital:t('ms'),kids:t('k'),work:t('w'),income:t('i1'),expenses:t('ex'),savings:t('lq'),repayments:t('lp'),housing:t('hs'),goal:[[...goals].join(', '),free.trim()?'במילים שלהם: '+free.replace(/\s+/g,' ').trim():'',sc?'ציון ראשוני: '+sc.total:''].filter(Boolean).join(' | '),text:message()})}
 function waUrl(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(message())}
 function syncSend(){const b=$('send');if(b)b.href=!ENDPOINT&&agree?waUrl():'#'}
 function finish(mode){step=LAST+1;document.body.classList.remove('landing');$('barwrap').hidden=true;$('back').hidden=true;$('topcta').hidden=true;
@@ -415,7 +424,7 @@ function finish(mode){step=LAST+1;document.body.classList.remove('landing');$('b
 document.addEventListener('click',e=>{const t=e.target.closest('[data-start]');if(t)go(0)});
 $('wholink').addEventListener('click',()=>{const w=$('who');if(w)w.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 $('back').addEventListener('click',()=>go(step-1));
-$('stage').addEventListener('input',e=>{const t=e.target;if(t.id==='n')name=t.value;if(t.id==='ph')phone=t.value;if(t.id==='ok'){agree=t.checked;syncSend()}const er=$('err');if(er)er.hidden=true});
+$('stage').addEventListener('input',e=>{const t=e.target;if(t.id==='n')name=t.value;if(t.id==='ph')phone=t.value;if(t.id==='fr')free=t.value;if(t.id==='ok'){agree=t.checked;syncSend()}const er=$('err');if(er)er.hidden=true});
 $('stage').addEventListener('keydown',e=>{if(e.key==='Enter'&&step===0&&e.target.tagName==='INPUT'){e.preventDefault();$('go').click()}});
 $('stage').addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;
