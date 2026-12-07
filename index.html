@@ -92,15 +92,22 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,17
 .whointro p+p{margin-top:.75em}
 .whogo{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;color:var(--ink);font-weight:900;font-size:1.18em}
 .whogo em{font-style:normal;color:var(--accent)}
-.ourstory{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(180deg,var(--raise),var(--surface))}
+.ourstory{display:flex;flex-direction:column;gap:4px;padding-top:6px}
 .ourstory h3{font-size:1.5rem;font-weight:900}.ourstory h3 em{font-style:normal;color:var(--accent)}
-.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.st3>div{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
-.st3>div.tog{border-color:rgba(47,179,168,.55);background:linear-gradient(180deg,#112a2d,var(--bg))}
-.st3 .stk{align-self:flex-start;font-weight:900;font-size:.8rem;letter-spacing:.04em;padding:2px 12px;border-radius:99px;background:var(--soft);color:var(--accent)}
-.st3 .tog .stk{background:var(--hi);color:var(--hi-ink)}
-.st3 b{font-weight:800;font-size:1.08rem;line-height:1.3;color:var(--ink)}.st3 p{color:#cdc8bc}
-@media (max-width:820px){.st3{grid-template-columns:minmax(0,1fr)}.ourstory{padding:16px}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 56px;margin-top:14px}
+.duo>div,.tog{display:flex;flex-direction:column;gap:5px}
+.stk{display:flex;align-items:center;gap:10px;font-weight:900;font-size:.86rem;letter-spacing:.06em;color:var(--accent)}
+.stk::before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+.duo b,.tog b{font-weight:900;font-size:1.32rem;line-height:1.25;color:var(--ink)}
+.duo p,.tog p{color:#cdc8bc;max-width:48ch}
+.merge{display:block;width:100%;height:66px;margin-top:8px}
+.merge path{fill:none;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tog{align-items:center;text-align:center;margin-bottom:14px}
+.tog::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--hi);box-shadow:0 0 18px var(--hi);margin-bottom:8px}
+.tog .stk{color:var(--hi)}.tog .stk::after{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+.tog p{max-width:60ch}
+.ourstory .whogo{justify-content:center}
+@media (max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.merge{height:44px}.duo b,.tog b{font-size:1.2rem}}
 .founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
 .fcard{border:1px solid rgba(47,179,168,.28);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(420px 220px at 100% 0,rgba(47,179,168,.13),transparent 66%),linear-gradient(180deg,var(--raise),var(--surface))}
 .fhead{display:flex;gap:16px;align-items:center}
@@ -356,11 +363,11 @@ function landing(){return `
       <p>תחשבו על זה: אף אחד לא לימד אותנו איך להתנהל עם כסף. אין שיעור כזה בשום מקום, ולרוב המקום היחיד שאנחנו שואבים ממנו מידע הוא המשפחה הגרעינית. הגיע הזמן לשנות את זה.</p>
       <p>בדיוק בשביל זה אנחנו כאן: לחבר את כל הנקודות שאף פעם לא חיברתם.</p></div>
     <div class="ourstory"><h3>הסיפור שלנו הוא <em>שותפות</em></h3>
-      <div class="st3">
+      <div class="duo">
         <div><span class="stk">דן</span><b>כסף הוא החיים שלו, מאז ומתמיד.</b><p>מגיל צעיר דן מתעסק בפיננסים ובמניות, ותמיד היה זה שעושה סדר בכסף לחברים שלו.</p></div>
         <div><span class="stk">גיא</span><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b><p>עשור שלם גיא החזיר לאנשים כסף מהשקעות נדל״ן שכשלו. היום הוא עושה בדיוק את ההפך: מסתכל על נדל״ן כהשקעה בצורה הוליסטית, ומחבר אותו לשאר הכסף.</p></div>
-        <div class="tog"><span class="stk">יחד</span><b>הכול התחיל מעסקה אחת.</b><p>דן הגיע לעשות עסקת נדל״ן אצל גיא. הערכים, האמונות והאנרגיה התחברו מיד, והחלטנו לחבר את «נדל״ן למתחילים» לכל עולם הכסף. ככה נולדה DGI.</p></div>
-      </div>
+      </div><svg class="merge" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8"/><stop offset="1" stop-color="#e6d3a3"/></linearGradient></defs><path d="M75,0 C75,13 50,7 50,20" stroke="url(#mg)"/><path d="M25,0 C25,13 50,7 50,20" stroke="url(#mg)"/></svg>
+      <div class="tog"><span class="stk">יחד</span><b>הכול התחיל מעסקה אחת.</b><p>דן הגיע לעשות עסקת נדל״ן אצל גיא. הערכים, האמונות והאנרגיה התחברו מיד, והחלטנו לחבר את «נדל״ן למתחילים» לכל עולם הפיננסים. ככה נולדה DGI.</p></div>
       <p class="whogo"><span>אז אנחנו כבר מוכנים לצאת לדרך. <em>ואתם?</em></span><button type="button" class="pill-btn cta" data-start>יוצאים לדרך ←</button></p></div>
     <div class="founders">
       <article class="fcard"><div class="fhead"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480" loading="lazy"></div><div><h3>דן קציר</h3><p class="role">מייסד ומנכ״ל DGI · הקצין שמבין בכסף</p></div></div>
@@ -369,9 +376,9 @@ function landing(){return `
         <p><b>מייסד ומנכ״ל DGI.</b> מגיל צעיר הוא חי פיננסים ומניות, משקיע בעצמו בנדל״ן ובשוק ההון, ותמיד היה זה שעושה סדר בכסף לחברים. עשר שנים שירת בצה״ל, בחטיבת גבעתי, בתפקידים מבצעיים ובהכשרות: ממפקד כיתה ועד מפקד פלוגה וקצין אג״ם. בשבעה באוקטובר נלחם בכפר עזה, ובמלחמה שירת כמפקד פלוגה וכקצין אג״ם. את השירות סיים בדרגת רב-סרן, כרל״ש ראש אמ״ץ, בעבודה מול הדרג המדיני ועם תקציבים ואירועים בהיקף של מיליארדים. סטודנט מצטיין למשפטים באוניברסיטת רייכמן, ומשלים ב‑BDO את הלימודים לרישיון ניהול תיקי השקעות ולרישוי בביטוח, גמל, השתלמות ופנסיה. עד היום ליווה עשרות לקוחות, בעסקאות ובהחלטות פיננסיות בהיקף של עשרות מיליוני שקלים: תקציב משפחתי, בניית הון, סדר בהשקעות ואיתור עסקאות נדל״ן. במקור מלהבים, היום בתל אביב.</p>
         <p class="fq"><small>המטרה</small>לשנות את הדרך שבה אנשים מסתכלים על הכסף שלהם.</p></article>
       <article class="fcard"><div class="fhead"><div class="ph"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" loading="lazy"></div><div><h3>עו״ד גיא סרוסי</h3><p class="role">שותף מייסד ב‑DGI · מנכ״ל נדל״ן למתחילים</p></div></div>
-        <div class="facts"><span>עורך דין</span><span>מנכ״ל ומייסד «נדל״ן למתחילים»</span><span>15 קבוצות רוכשים</span><span>מעל 600 מיליון ₪ בעסקאות</span><span>מאות לקוחות</span></div>
-        <div class="track" aria-label="הדרך של גיא">${['סטודנט למשפטים','התמחות במשרד מוביל','הקמת משרד עורכי דין','מנכ״ל נדל״ן למתחילים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
-        <p><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b> גיא התחיל כעורך דין: אחרי תואר שני באוניברסיטת רייכמן והתמחות באחד המשרדים המובילים בארץ הקים משרד משלו, ובמשך עשור ליווה אנשים שנפגעו מהשקעות נדל״ן שכשלו. בפרשות העוקץ ובקריסות הקבלנים הגדולות בישראל המשרד שלו החזיר ללקוחות מאות מיליוני שקלים. מהמקום הזה הקים את «נדל״ן למתחילים», קהילה ואקדמיה שמלמדות לעשות נדל״ן בביטחון, והיום הוא מוביל קבוצות רוכשים עם ערבות בנקאית לכסף: 15 קבוצות ומעל 600 מיליון ₪ בעסקאות בארבע השנים האחרונות. מאות לקוחות כבר נהנו מהתכנון הפיננסי שלו ומהדרך שבה הוא מסתכל על עסקת נדל״ן: כחלק מכל הכסף שלכם, ולא כעסקה שעומדת לבד.</p>
+        <div class="facts"><span>עורך דין</span><span>תואר ראשון ושני, אוניברסיטת רייכמן</span><span>15 קבוצות רוכשים</span><span>מעל 600 מיליון ₪ בעסקאות</span><span>מאות לקוחות</span></div>
+        <div class="track" aria-label="הדרך של גיא">${['תואר ראשון במשפטים','תואר שני, רייכמן','התמחות במשרד גדול','הקמת משרד עורכי דין','פרשות העוקץ','הקמת קהילת נדל״ן למתחילים','קבוצות רוכשים','מנכ״ל נדל״ן למתחילים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
+        <p><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b> גיא התחיל כעורך דין: תואר ראשון במשפטים ותואר שני באוניברסיטת רייכמן, התמחות באחד המשרדים הגדולים בארץ, ואז משרד משלו. במשך עשור הוא ליווה אנשים שנפגעו מהשקעות נדל״ן שכשלו. בפרשות העוקץ ובקריסות הקבלנים הגדולות בישראל המשרד שלו החזיר ללקוחות מאות מיליוני שקלים. מהמקום הזה הקים את «נדל״ן למתחילים», קהילה ואקדמיה שמלמדות לעשות נדל״ן בביטחון, והיום הוא מוביל קבוצות רוכשים עם ערבות בנקאית לכסף: 15 קבוצות ומעל 600 מיליון ₪ בעסקאות בארבע השנים האחרונות. מאות לקוחות כבר נהנו מהתכנון הפיננסי שלו ומהדרך שבה הוא מסתכל על עסקת נדל״ן: כחלק מכל הכסף שלכם, ולא כעסקה שעומדת לבד.</p>
         <p class="fq"><small>במילים שלו</small>התחלתי מלתקן ולהחזיר כספים לרוכשים שנעקצו. היום אני מייצר את ההזדמנויות.</p></article>
     </div></section>
   <section class="sec rv"><h2>למי זה מתאים</h2><div class="grid3">
