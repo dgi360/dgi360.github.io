@@ -98,6 +98,36 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(47,179,168,.35)}
 .walink{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(47,179,168,.5);padding-bottom:2px}
 .walink svg{color:var(--good)}.walink:hover{color:var(--accent)}
 @media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pains{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pains blockquote{font-size:.94rem;padding:24px 13px 14px}.getg{grid-template-columns:minmax(0,1fr)}.shot{transform:none}.calc{grid-template-columns:minmax(0,1fr);padding:18px}.crow{grid-template-columns:52px minmax(0,1fr) auto}.rts span{flex-basis:100%}}
+.finds{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:14px;border-top:1px dashed var(--line)}
+.finds .fl{flex-basis:100%;font-size:.8rem;color:var(--muted);font-weight:700}
+.finds .fd{font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid;background:rgba(255,255,255,.02)}
+.finds .fd.w{color:#f0b451;border-color:rgba(240,180,81,.35)}.finds .fd.c{color:#ff8a7e;border-color:rgba(255,138,126,.35)}
+#storylink{margin-inline-start:0}
+.st{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.sttabs{display:flex;flex-direction:column;gap:6px}
+.stt{font:inherit;text-align:start;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:14px;padding:10px 14px;color:var(--muted);display:flex;flex-direction:column;gap:1px;transition:background .2s,border-color .2s,color .2s}
+.stt b{font-weight:800;color:#cdc8bc;font-size:.98rem}.stt i{font-style:normal;font-size:.8rem}
+.stt:hover{background:var(--surface)}
+.stt.on{background:var(--surface);border-color:rgba(47,179,168,.55);box-shadow:inset 3px 0 0 var(--accent)}
+.stt.on b{color:var(--ink)}.stt.on i{color:var(--accent)}
+.stp{position:relative;background:linear-gradient(180deg,#141a22,var(--surface));border:1px solid var(--line);border-radius:22px;padding:26px 28px 20px;display:flex;flex-direction:column;gap:14px;min-height:340px}
+.stp.in{animation:stin .35s ease both}@keyframes stin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stq{color:var(--accent);opacity:.9;transform:scaleX(-1)}
+.sth{font-size:clamp(1.25rem,3.6vw,1.7rem);font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.stx{margin:0;color:var(--muted);line-height:1.75;font-size:1rem}
+.stx b{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,rgba(47,179,168,.28) 62%)}
+.stf{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.stav{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2))}
+.stn{display:flex;flex-direction:column;line-height:1.3}.stn b{font-weight:800}.stn i{font-style:normal;font-size:.82rem;color:var(--muted)}
+.stnav{margin-inline-start:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}
+.stnav button{font:inherit;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--raise,#181e27);color:var(--ink);cursor:pointer;font-size:1.05rem;line-height:1}
+.stnav button:hover{border-color:var(--accent);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.stp.in{animation:none}}
+@media (max-width:760px){.st{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sttabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.sttabs::-webkit-scrollbar{display:none}
+  .stt{flex:none;scroll-snap-align:center;border-color:var(--line);background:var(--surface);padding:8px 14px}.stt.on{box-shadow:none;background:rgba(47,179,168,.12)}
+  .stp{padding:20px 18px 16px;min-height:0}
+  #storylink{display:none}}
 .opts.c2 .opt:last-child:nth-child(odd){grid-column:1/-1}
 .proof.big{margin:0;font-size:1.15rem;align-self:flex-start;padding:8px 16px;border-radius:99px;border:1px solid rgba(47,179,168,.4);background:var(--soft)}
 .free{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid rgba(47,179,168,.35);color:var(--accent);font-weight:700;font-size:.88rem;padding:6px 14px;border-radius:99px}
@@ -333,6 +363,7 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;display:flex;flex-di
     <div class="brand"><svg width="38" height="38" viewBox="0 0 48 48" role="img" aria-label="DGI" style="direction:ltr;flex:none"><use href="#coin"/></svg><span dir="ltr">DGI</span></div>
     <button type="button" class="pill-btn" id="back" hidden>חזרה</button>
     <button type="button" class="pill-btn" id="wholink">מי אנחנו</button>
+    <button type="button" class="pill-btn" id="storylink" hidden>לקוחות מספרים</button>
     <button type="button" class="pill-btn cta" id="topcta" data-start>מתחילים</button>
   </header>
   <div class="bar" id="barwrap" hidden><i id="bar"></i></div>
@@ -381,7 +412,7 @@ const lv=s=>s>=75?'good':s>=50?'warn':'crit',lvT=s=>s>=75?'טוב':s>=50?'בינ
 const lvC={good:'#4fd08a',warn:'#f0b451',crit:'#ff8a7e'};
 
 function chrome(){const land=step<0;document.body.classList.toggle('landing',land);
-  $('barwrap').hidden=land;$('back').hidden=true;$('topcta').hidden=!land;$('wholink').hidden=!land;
+  $('barwrap').hidden=land;$('back').hidden=true;$('topcta').hidden=!land;$('wholink').hidden=!land;$('storylink').hidden=!land||!TS.length;
   $('bar').style.width=(Math.max(0,step)/LAST*100)+'%'}
 function ringSvg(){return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" fill="none" stroke="#2fb3a8" stroke-opacity=".28" stroke-width="16"/><circle cx="110" cy="110" r="70" fill="none" stroke="#2fb3a8" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="2 5"/></svg><div class="sweep"></div>`}
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
@@ -403,6 +434,25 @@ function calcInit(){const el=$('calc');if(!el)return;let r=6;const f=v=>'₪'+Ma
     $('cb1').style.width=(dep/fv*100).toFixed(1)+'%';$('cb2').style.width='100%'};
   el.addEventListener('input',up);
   el.querySelectorAll('.rt').forEach(b=>b.addEventListener('click',()=>{r=+b.dataset.r;el.querySelectorAll('.rt').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));up()}));up()}
+
+const TS=[];//@@TS
+let sti=0;
+function storyPanel(i){const t=TS[i],k=t.t.indexOf(t.hi);
+  const body=k<0?esc(t.t):esc(t.t.slice(0,k))+'<b>'+esc(t.hi)+'</b>'+esc(t.t.slice(k+t.hi.length));
+  return `<svg class="stq" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v-4H6a1 1 0 0 1 1-1h3V7Zm11 0h-4a3 3 0 0 0-3 3v4h5v-4h-2a1 1 0 0 1 1-1h3V7Z"/></svg>
+    <h3 class="sth">${esc(t.h)}</h3><p class="stx">${body}</p>
+    <div class="stf"><span class="stav" aria-hidden="true">${esc(t.n[0])}</span><span class="stn"><b>${esc(t.n)}${t.a?', <span class="num">'+esc(t.a)+'</span>':''}</b><i>${esc(t.tag)}</i></span>
+    <span class="stnav"><button type="button" data-st="-1" aria-label="הסיפור הקודם">→</button><span>${i+1} מתוך ${TS.length}</span><button type="button" data-st="1" aria-label="הסיפור הבא">←</button></span></div>`}
+function stories(){if(!TS.length)return '';
+  return `<section class="sec rv" id="stories"><h2>לקוחות <em>מספרים</em></h2><p>במילים שלהם. בוחרים סיפור וקוראים.</p>
+    <div class="st"><div class="sttabs" role="tablist" aria-label="סיפורי לקוחות">${TS.map((t,i)=>`<button type="button" class="stt${i?'':' on'}" role="tab" aria-selected="${i?'false':'true'}" data-sti="${i}"><b>${esc(t.n)}</b><i>${esc(t.tag)}</i></button>`).join('')}</div>
+    <article class="stp" id="stp" role="tabpanel">${storyPanel(0)}</article></div>
+    <div class="whogo"><b>רוצים להיות הסיפור הבא?</b><button type="button" class="btn auto" data-start>מתחילים בצ'ק-אפ חינם ←</button></div></section>`}
+function storiesInit(){const w=$('stories');if(!w)return;sti=0;
+  const go=i=>{sti=(i+TS.length)%TS.length;const p=$('stp');p.classList.remove('in');p.innerHTML=storyPanel(sti);void p.offsetWidth;p.classList.add('in');
+    w.querySelectorAll('.stt').forEach((b,j)=>{const on=j===sti;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+      if(on){const tb=b.parentElement;if(tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}})};
+  w.addEventListener('click',e=>{const t=e.target.closest('[data-sti]');if(t)return go(+t.dataset.sti);const n=e.target.closest('[data-st]');if(n)go(sti+ +n.dataset.st)})}
 function landing(){return `
   <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
@@ -428,12 +478,14 @@ function landing(){return `
     </div></section>
   <section class="sec rv"><h2>וככה זה נראה <em>אצלכם</em></h2><p>לא מצגת כללית. תמונת מצב של הכסף שלכם, שנבנית יחד איתכם בפגישה.</p>
     <div class="getg"><figure class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>דוגמה · נתונים בדויים</span></div><img src="preview.jpg" alt="דוגמה לתמונת מצב מפגישת צ'ק-אפ: שווי נטו, מעגל 360 עם ציון כולל, ורמזורים לכל תחום" width="1200" height="1267" loading="lazy"></figure>
-      <div class="getl"><h3>מה יוצאים איתו מהפגישה</h3><ul>
+      <div class="getl"><h3>עם מה יוצאים מהפגישה</h3><ul>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>תמונת מצב ב‑360.</b> כל הנכסים, החובות וההכנסות על מסך אחד.</span></li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>ציון ורמזור לכל תחום.</b> תקציב, נזילות, חוב, פנסיה, ביטוחים ופיזור נכסים.</span></li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>תחזית ל‑20 שנה.</b> לאן השווי הנקי שלכם הולך אם ממשיכים כמו היום.</span></li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>תוכנית פעולה כתובה.</b> מה עושים, מי עושה ועד מתי.</span></li></ul>
+        <div class="finds"><span class="fl">ומה עלה אצל המשפחה שבדוגמה</span><span class="fd w">כרית ביטחון ל‑2.2 חודשים בלבד</span><span class="fd w">75% מהנכסים בנדל״ן</span><span class="fd c">כיסוי ביטוחי אחד חסר</span></div>
         <button type="button" class="btn auto" data-start>רוצה תמונה כזו לעצמי ←</button><p class="tiny">חינם · בלי התחייבות · חצי דקה למלא</p></div></div></section>
+  ${stories()}
   <section class="sec rv who" id="who"><h2>מי <em>אנחנו</em></h2>
     <div class="whointro"><p><b>DGI הוקמה על ידי דן קציר וגיא סרוסי, עם מטרה אחת: לשנות את איך שאתם חושבים ומתנהלים עם הכסף שלכם.</b></p>
       <p>תחשבו על זה: אף אחד לא לימד אותנו איך להתנהל עם כסף. אין שיעור כזה בשום מקום, ולרוב המקום היחיד שאנחנו שואבים ממנו מידע הוא המשפחה הגרעינית. הגיע הזמן לשנות את זה.</p>
@@ -459,7 +511,7 @@ function landing(){return `
     </div></section>
   <section class="sec rv"><h2>איך זה עובד</h2><div class="flowline" aria-hidden="true"><i></i></div><div class="grid3">
     <div class="cardl"><span class="n">01</span><h3>שאלון קצר</h3><p>שמונה שאלות בלחיצה. בסוף מקבלים ציון ראשוני, עוד לפני הפגישה.</p></div>
-    <div class="cardl"><span class="n">02</span><h3>פגישת צ'ק-אפ, חינם</h3><p>עוברים יחד על המספרים ורואים את התמונה המלאה, כולל תחזית קדימה.</p></div>
+    <div class="cardl"><span class="n">02</span><h3>פגישת צ'ק-אפ, חינם</h3><p>עוברים יחד על המספרים ורואים את התמונה המלאה, כולל תחזית קדימה. בלי שיפוטיות, ואפשר לשאול הכול.</p></div>
     <div class="cardl"><span class="n">03</span><h3>תוכנית פעולה</h3><p>יוצאים עם דוח וצעדים ברורים. מי שרוצה ממשיך לליווי חודשי, מ-200 ₪ לחודש.</p></div></div></section>
   <section class="sec rv"><h2>ובונים את זה <em>מהבסיס</em></h2><p>שכבה אחרי שכבה: קודם תקציב ותזרים, ורק אחר כך חיסכון, שוק ההון, נדל״ן וצמיחה.</p>
     <div class="pyr" role="img" aria-label="פירמידה: תקציב ותזרים בבסיס, מעליהם כרית ביטחון וביטוחים, חיסכון ופנסיה, שוק ההון ונדל״ן, ובראש צמיחה">
@@ -478,7 +530,7 @@ function landing(){return `
         <div class="crow on"><span>מושקע</span><div class="cbar"><i id="cb2"></i></div><b class="num" id="co2"></b></div>
         <p class="cdiff">ההפרש לטובתכם: <b class="num" id="co3"></b></p>
         <p class="tiny">להמחשה בלבד. חישוב ריבית דריבית בתשואה קבועה, לפני מס, דמי ניהול ואינפלציה. תשואות בשוק ההון אינן מובטחות, ואין בכך ייעוץ השקעות.</p></div></div></section>
-  <section class="sec rv"><h2>שאלות <em>נפוצות</em></h2><div class="faq"><details><summary>מה קורה בפגישה הראשונה?</summary><p>עוברים יחד על הכול: הכנסות, הוצאות, חסכונות, פנסיה, ביטוחים, מניות ושוק ההון, הלוואות, משכנתא ונדל״ן. בסוף יש לכם תמונת מצב אחת, ציון, תחזית קדימה ותוכנית פעולה.</p></details><details><summary>זה באמת חינם? איפה הקאץ'?</summary><p>הפגישה הראשונה חינם ובלי התחייבות. מי שרוצה שנמשיך ללוות אותו בוחר מסלול חודשי, החל מ‑200 ₪ לחודש. מי שלא, נשאר עם תמונת המצב והתוכנית שלו.</p></details><details><summary>אני במינוס. זה רלוונטי בשבילי?</summary><p>כן, ואפילו במיוחד. מתחילים מהבסיס: לאן הכסף הולך ואיך בונים תקציב שאפשר לעמוד בו. חיסכון והשקעות באים אחר כך.</p></details><details><summary>יש לי כבר סוכן ביטוח, יועץ פנסיוני או מנהל תיקים. מה אתם מוסיפים?</summary><p>כל אחד מהם רואה חלק אחד. אנחנו מחברים את כל החלקים לתמונה אחת ובודקים שהם עובדים יחד. אנחנו לא מחליפים ייעוץ של בעל רישיון, ובמקום שצריך כזה נגיד לכם.</p></details><details><summary>אין לי מושג בכסף ובהשקעות. זה בסדר?</summary><p>לגמרי. לא צריך ידע מוקדם ולא צריך להכין כלום. השאלון לוקח חצי דקה, ואת השאר עושים יחד בפגישה.</p></details><details><summary>מה אתם עושים עם הפרטים שלי?</summary><p>הפרטים נשמרים אצלנו ומשמשים רק להכנת הפגישה וליצירת קשר איתכם. אנחנו לא מוכרים ולא מעבירים אותם לאחרים.</p></details></div></section>
+  <section class="sec rv"><h2>שאלות <em>נפוצות</em></h2><div class="faq"><details><summary>מה קורה בפגישה הראשונה?</summary><p>עוברים יחד על הכול: הכנסות, הוצאות, חסכונות, פנסיה, ביטוחים, מניות ושוק ההון, הלוואות, משכנתא ונדל״ן. בסוף יש לכם תמונת מצב אחת, ציון, תחזית קדימה ותוכנית פעולה.</p></details><details><summary>זה באמת חינם? איפה הקאץ'?</summary><p>הפגישה הראשונה חינם ובלי התחייבות. מי שרוצה שנמשיך ללוות אותו בוחר מסלול חודשי, החל מ‑200 ₪ לחודש. מי שלא, נשאר עם תמונת המצב והתוכנית שלו.</p></details><details><summary>אני במינוס. זה רלוונטי בשבילי?</summary><p>כן, ואפילו במיוחד. מתחילים מהבסיס: לאן הכסף הולך ואיך בונים תקציב שאפשר לעמוד בו. חיסכון והשקעות באים אחר כך.</p></details><details><summary>יש לי כבר סוכן ביטוח, יועץ פנסיוני או מנהל תיקים. מה אתם מוסיפים?</summary><p>כל אחד מהם רואה חלק אחד. אנחנו מחברים את כל החלקים לתמונה אחת ובודקים שהם עובדים יחד. אנחנו לא מחליפים ייעוץ של בעל רישיון, ובמקום שצריך כזה נגיד לכם.</p></details><details><summary>אפשר לבוא בזוג?</summary><p>כן, ואפילו מומלץ. כסף של בית מנהלים יחד, וכששניכם רואים את אותה תמונה קל יותר להחליט.</p></details><details><summary>אין לי מושג בכסף ובהשקעות. זה בסדר?</summary><p>לגמרי. לא צריך ידע מוקדם ולא צריך להכין כלום. השאלון לוקח חצי דקה, ואת השאר עושים יחד בפגישה.</p></details><details><summary>מה אתם עושים עם הפרטים שלי?</summary><p>הפרטים נשמרים אצלנו ומשמשים רק להכנת הפגישה וליצירת קשר איתכם. אנחנו לא מוכרים ולא מעבירים אותם לאחרים.</p></details></div></section>
   <section class="band rv"><div><h2>מוכנים לראות איפה אתם עומדים?</h2><p>חצי דקה עכשיו, פגישה ראשונה בלי עלות ובלי התחייבות.</p></div><button type="button" class="btn auto big" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button><a class="walink" href="https://wa.me/972508536669?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20DGI%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.600-1.200.100-.200 0-.300 0-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.500a11 11 0 0 0 4.700 4.300c1.600.700 2.300.700 3.100.600.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.100-1.200Z"/></svg>או דברו איתנו בוואטסאפ</a></section>`}
 function reveal(){const els=[...document.querySelectorAll('.rv')];if(!('IntersectionObserver' in window)){document.body.classList.add('pastcta');return}
   const hb=document.querySelector('.hero [data-start]');if(hb)new IntersectionObserver(es=>document.body.classList.toggle('pastcta',!es[0].isIntersecting)).observe(hb);
@@ -487,7 +539,7 @@ function reveal(){const els=[...document.querySelectorAll('.rv')];if(!('Intersec
   setTimeout(()=>els.forEach(el=>el.classList.remove('pre')),6000)}
 function render(){
   const s=$('stage');chrome();
-  if(step<0){s.innerHTML=landing();reveal();scene();calcInit();return}
+  if(step<0){s.innerHTML=landing();reveal();scene();calcInit();storiesInit();return}
   clearTimeout(sceneT);
   if(step===0){s.innerHTML=`<div><span class="free">הפגישה הראשונה חינם</span>
       <h1 style="margin-top:16px">נעים להכיר. <em>איך קוראים לכם?</em></h1><p class="lead">זה הדבר היחיד שמקלידים. כל השאר בלחיצה.</p></div>
@@ -533,6 +585,7 @@ function finish(mode){step=LAST+1;document.body.classList.remove('landing');$('b
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=s.querySelector('.arc');if(a)a.style.strokeDashoffset=a.dataset.to;s.querySelectorAll('.rowd .t i').forEach(i=>i.style.width=i.dataset.w+'%');
     const n=$('scnum');if(n){const to=+n.dataset.to;if(reduce){n.textContent=to;return}const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)}}))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-start]');if(t)go(0)});
+$('storylink').addEventListener('click',()=>{const w=$('stories');if(w)w.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 $('wholink').addEventListener('click',()=>{const w=$('who');if(w)w.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 $('back').addEventListener('click',()=>go(step-1));
 $('stage').addEventListener('input',e=>{const t=e.target;if(t.id==='n')name=t.value;if(t.id==='ph')phone=t.value;if(t.id==='fr')free=t.value;if(t.id==='ok'){agree=t.checked;syncSend()}const er=$('err');if(er)er.hidden=true});
