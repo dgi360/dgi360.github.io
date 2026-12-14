@@ -128,8 +128,8 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(47,179,168,.35)}
   .stt{flex:none;scroll-snap-align:center;border-color:var(--line);background:var(--surface);padding:8px 14px}.stt.on{box-shadow:none;background:rgba(47,179,168,.12)}
   .stp{padding:20px 18px 16px;min-height:0}
   #storylink{display:none}}
-.fcard .ph{width:156px;height:176px;border-radius:22px;border:1px solid rgba(47,179,168,.5);box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 44px -14px rgba(47,179,168,.55)}
-.fcard .ph img{object-position:50% 22%}
+
+
 .fcard .fhead{gap:20px;align-items:flex-end}
 .fcard .fhead h3{font-size:1.75rem}
 .fcard .role{font-size:1rem;line-height:1.4}
@@ -140,7 +140,38 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(47,179,168,.35)}
 .fnum span{font-size:.8rem;color:var(--muted);line-height:1.3}
 .stk.face{display:inline-flex;align-items:center;gap:10px;font-size:.95rem}
 .stk.face img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(47,179,168,.14)}
-@media (max-width:760px){.fcard .ph{width:118px;height:136px;border-radius:18px}.fcard .fhead{gap:14px}.fcard .fhead h3{font-size:1.45rem}.fnum b{font-size:1.12rem}.fnum>div{padding:10px 6px}}
+@media (max-width:760px){.fcard .fhead{gap:14px}.fcard .fhead h3{font-size:1.45rem}.fnum b{font-size:1.12rem}.fnum>div{padding:10px 6px}}
+.hduo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;width:min(100%,470px);margin:0 auto;padding-bottom:30px}
+.hduo::before{content:"";position:absolute;inset:-6% 0 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(47,179,168,.26),transparent 72%);z-index:-1}
+.hface{margin:0;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(47,179,168,.5);background:var(--surface);box-shadow:0 34px 60px -30px #000,0 0 64px -20px rgba(47,179,168,.6);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hface.b{margin-top:36px;animation-delay:.15s}
+.hface img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.hface figcaption{position:absolute;inset:auto 0 0 0;padding:44px 14px 12px;background:linear-gradient(180deg,transparent,rgba(8,11,15,.94) 66%);display:flex;flex-direction:column;line-height:1.25}
+.hface figcaption b{font-weight:900;font-size:1.14rem;color:var(--ink)}
+.hface figcaption span{color:var(--accent);font-weight:700;font-size:.88rem}
+.hduo .ring.mini{position:absolute;width:98px;left:50%;bottom:0;margin:0;transform:translateX(-50%);background:var(--bg);border-radius:50%;box-shadow:0 0 0 6px var(--bg)}
+.hduo .ring.mini .mid b{font-size:.82rem;letter-spacing:.1em}
+.hduo .ring.mini .mark{width:44%}
+.hface.b figcaption{align-items:flex-end;text-align:end}
+.fmore{display:flex;flex-direction:column}
+.fmore[open]{display:flex;flex-direction:column;gap:14px}
+.fmore>p{color:#cdc8bc;margin-top:14px}.fmore>p b{color:var(--ink);font-weight:800}
+.fmore summary{display:none}
+@media (max-width:760px){.fmore summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:800;color:var(--accent);border:1px solid rgba(47,179,168,.4);border-radius:14px;padding:12px 14px;background:rgba(47,179,168,.07)}
+  .fmore summary::-webkit-details-marker{display:none}.fmore summary::after{content:"+";font-size:1.3rem;line-height:1;font-weight:700}.fmore[open] summary::after{content:"–"}.fmore[open] summary{margin-bottom:14px}}
+@media (min-width:900px){section.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.hduo{width:min(100%,540px)}.hface figcaption b{font-size:1.3rem}.hface figcaption span{font-size:.95rem}.hduo .ring.mini{width:112px}.hduo .ring.mini .mid b{font-size:.92rem}}
+.fcard .fhead{display:flex;gap:20px;align-items:flex-end}
+.fcard .ph{width:44%;max-width:210px;height:auto;aspect-ratio:4/5;border-radius:22px;border:1px solid rgba(47,179,168,.5);box-shadow:0 22px 44px -22px #000,0 0 50px -16px rgba(47,179,168,.6)}
+.fcard .ph img{object-position:50% 18%}.fcard.g .ph img,.hface.b img{object-position:50% 6%}
+.fcard .fhead h3{font-size:1.9rem}
+.fcard .role{font-size:1.02rem;line-height:1.4}
+.sig{display:flex;align-items:center;gap:10px;margin-top:14px!important;color:var(--ink)!important;font-weight:800}
+.sig span{display:inline-flex}
+.sig img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--accent);background:var(--surface)}
+.sig img+img{margin-inline-start:-12px}
+@media (max-width:760px){.hduo{order:-1;width:100%;gap:10px;padding-bottom:26px}.hduo::before{inset:-4% 0 4%}.hface{border-radius:20px}.hface.b{margin-top:22px}.hface figcaption{padding:36px 11px 10px}.hface figcaption b{font-size:1rem}.hface figcaption span{font-size:.8rem}.hduo .ring.mini{width:78px}.hduo .ring.mini .mid b{font-size:.66rem}
+  .fcard .fhead{gap:14px}.fcard .ph{width:46%;height:auto;border-radius:18px}.fcard .fhead h3{font-size:1.5rem}.fcard .role{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.hface{animation:none}}
 .opts.c2 .opt:last-child:nth-child(odd){grid-column:1/-1}
 .proof.big{margin:0;font-size:1.15rem;align-self:flex-start;padding:8px 16px;border-radius:99px;border:1px solid rgba(47,179,168,.4);background:var(--soft)}
 .free{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid rgba(47,179,168,.35);color:var(--accent);font-weight:700;font-size:.88rem;padding:6px 14px;border-radius:99px}
@@ -472,10 +503,35 @@ function landing(){return `
     <p class="lead">צ'ק-אפ פיננסי עם DGI, של דן קציר וגיא סרוסי: תקציב ותזרים, חסכונות, פנסיה, ביטוחים, מניות ושוק ההון, הלוואות, משכנתא ונדל״ן. יוצאים עם תמונת מצב ותוכנית פעולה.</p>
     <p class="proof"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>מאות לקוחות</b> כבר נהנים מתכנון פיננסי אצלנו</span></p>
     <div class="acts"><button type="button" class="btn auto big pulse" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div><p class="ticks"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>חינם</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>בלי התחייבות</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>חצי דקה, רק ללחוץ</span></p><p class="note" style="margin-top:8px">בסוף השאלון מקבלים ציון ראשוני.</p></div>
-    <div class="ringwrap"><div class="ring">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#ece7db"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGI</b></div></div></div></div></section>
+    <div class="hduo"><figure class="hface a"><img src="dan.jpg?v=2" alt="דן קציר" width="640" height="640" fetchpriority="high"><figcaption><b>דן קציר</b><span>מייסד ומנכ״ל</span></figcaption></figure><figure class="hface b"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" fetchpriority="high"><figcaption><b>עו״ד גיא סרוסי</b><span>שותף מייסד</span></figcaption></figure><div class="ring mini">${ringSvg()}<div class="mid"><div><svg class="mark" viewBox="10 6 28 26" aria-hidden="true" style="direction:ltr"><g fill="#ece7db"><rect x="15.4" y="23.2" width="4.4" height="5" rx=".9"/><rect x="21.8" y="19.8" width="4.4" height="8.4" rx=".9"/><rect x="28.2" y="16.2" width="4.4" height="12" rx=".9"/></g><polyline points="14.5,18.6 19.6,14.6 23.6,17 30.4,10.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.4,9.9 31.1,9.9 31.1,14.6" fill="none" stroke="#2fb3a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><b dir="ltr">DGI</b></div></div></div></div></section>
   <div class="growthwrap"><svg class="growth" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8" stop-opacity=".22"/><stop offset="1" stop-color="#2fb3a8" stop-opacity="0"/></linearGradient></defs><path class="ga" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28 L1000,300 L0,300 Z" fill="url(#gfill)"/><path class="gl" pathLength="1" d="M0,270 C120,262 170,228 260,232 S400,190 480,196 S620,128 700,138 S860,60 1000,28" fill="none" stroke="#2fb3a8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
   <div class="ticker" aria-hidden="true"><div class="tk">${Array(2).fill(['תקציב','תזרים','כרית ביטחון','חיסכון','פנסיה','השתלמות','מניות','שוק ההון','משכנתא','נדל״ן','צמיחה']).flat().map(w=>`<span>${w}</span>`).join('')}</div></div>
   <section class="stats rv" aria-label="במספרים"><div><b>מאות</b><span>לקוחות שכבר עשו סדר בכסף</span></div><div><b><span dir="ltr">600M+</span> ₪</b><span>בעסקאות נדל״ן שגיא הוביל</span></div><div><b>360°</b><span>כל הכסף שלכם בתמונה אחת</span></div><div><b>0 ₪</b><span>לפגישה הראשונה</span></div></section>
+  <section class="sec rv who" id="who"><h2>מי <em>אנחנו</em></h2>
+    <div class="whointro"><p><b>DGI הוקמה על ידי דן קציר וגיא סרוסי, עם מטרה אחת: לשנות את איך שאתם חושבים ומתנהלים עם הכסף שלכם.</b></p>
+      <p>תחשבו על זה: אף אחד לא לימד אותנו איך להתנהל עם כסף. אין שיעור כזה בשום מקום, ולרוב המקום היחיד שאנחנו שואבים ממנו מידע הוא המשפחה הגרעינית. הגיע הזמן לשנות את זה.</p>
+      <p>בדיוק בשביל זה אנחנו כאן: לחבר את כל הנקודות שאף פעם לא חיברתם.</p></div>
+    <div class="ourstory"><p class="joinus">בואו תצטרפו לסיפור של <em>מאות לקוחות</em> שכבר יודעים בדיוק איפה הכסף שלהם עומד, ולאן הוא הולך.</p><h3>הסיפור שלנו הוא <em>שותפות</em></h3>
+      <div class="duo">
+        <div><span class="stk face"><img src="dan.jpg?v=2" alt="" width="480" height="480" loading="lazy">דן קציר</span><b>כסף הוא החיים שלו, מאז ומתמיד.</b><p>מגיל צעיר דן מתעסק בפיננסים ובמניות, ותמיד היה זה שעושה סדר בכסף לחברים שלו.</p></div>
+        <div><span class="stk face"><img src="guy.jpg" alt="" width="480" height="480" loading="lazy">עו״ד גיא סרוסי</span><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b><p>עשור שלם גיא החזיר לאנשים כסף מהשקעות נדל״ן שכשלו. היום הוא עושה בדיוק את ההפך: מסתכל על נדל״ן כהשקעה בצורה הוליסטית, ומחבר אותו לכל עולם הפיננסים.</p></div>
+      </div><svg class="merge" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8"/><stop offset="1" stop-color="#e6d3a3"/></linearGradient></defs><path d="M75,0 C75,13 50,7 50,20" stroke="url(#mg)"/><path d="M25,0 C25,13 50,7 50,20" stroke="url(#mg)"/></svg>
+      <div class="tog"><span class="stk">יחד</span><b>הכול התחיל מעסקה אחת.</b><p>דן הגיע לעשות עסקת נדל״ן אצל גיא. הערכים, האמונות והאנרגיה התחברו מיד, והחלטנו לחבר את נדל״ן למתחילים ואת התכנון הפיננסי לבית אחד. ככה נולדה DGI.</p></div>
+      <p class="whogo"><span>אז אנחנו כבר מוכנים לצאת לדרך. <em>ואתם?</em></span><button type="button" class="pill-btn cta" data-start>יוצאים לדרך ←</button></p></div>
+    <div class="founders">
+      <article class="fcard"><div class="fhead"><div class="ph"><img src="dan.jpg?v=2" alt="דן קציר" width="480" height="480" loading="lazy"></div><div><h3>דן קציר</h3><p class="role">מייסד ומנכ״ל DGI · הקצין שמבין בכסף</p></div></div>
+        <div class="fnum"><div><b class="num">10</b><span>שנים בצה״ל</span></div><div><b>רב‑סרן</b><span>חטיבת גבעתי</span></div><div><b>עשרות</b><span>לקוחות שליווה</span></div></div>
+        <div class="facts"><span>מפקד פלוגה וקצין אג״ם במלחמה</span><span>משפטים, אוניברסיטת רייכמן</span><span>לימודי רישוי ב‑BDO</span></div>
+        <details class="fmore"><summary>עוד על דן: המסלול והרקע</summary><div class="track" aria-label="המסלול של דן">${['מפקד כיתה','מפקד מחלקה','סגן מפקד פלוגה','מפקד פלוגה','קצין אג״ם','רל״ש ראש אמ״ץ','סמנכ״ל נדל״ן למתחילים','מייסד ומנכ״ל DGI'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
+        <p><b>כסף הוא התחביב שלו מגיל צעיר:</b> מניות, נדל״ן, ולעשות סדר לחברים. עשר שנים בצה״ל, ממפקד כיתה בגבעתי ועד רל״ש ראש אמ״ץ, כולל לחימה בכפר עזה בשבעה באוקטובר ועבודה עם תקציבים של מיליארדים. היום הוא סטודנט מצטיין למשפטים ברייכמן, משלים לימודי רישוי ב‑BDO, וכבר ליווה עשרות לקוחות בהחלטות של עשרות מיליוני שקלים.</p></details>
+        <p class="fq"><small>המטרה</small>לשנות את הדרך שבה אנשים מסתכלים על הכסף שלהם.</p></article>
+      <article class="fcard g"><div class="fhead"><div class="ph"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" loading="lazy"></div><div><h3>עו״ד גיא סרוסי</h3><p class="role">שותף מייסד ב‑DGI · מנכ״ל נדל״ן למתחילים</p></div></div>
+        <div class="fnum"><div><b class="num">15</b><span>קבוצות רוכשים</span></div><div><b class="num" dir="ltr">600M+ ₪</b><span>בעסקאות נדל״ן</span></div><div><b>מאות</b><span>לקוחות</span></div></div>
+        <div class="facts"><span>עורך דין</span><span>תואר ראשון ושני, אוניברסיטת רייכמן</span><span>מייסד קהילת נדל״ן למתחילים</span></div>
+        <details class="fmore"><summary>עוד על גיא: הדרך והרקע</summary><div class="track" aria-label="הדרך של גיא">${['תואר ראשון במשפטים','תואר שני, רייכמן','התמחות במשרד גדול','הקמת משרד עורכי דין','פרשות העוקץ','הקמת קהילת נדל״ן למתחילים','קבוצות רוכשים','מנכ״ל נדל״ן למתחילים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
+        <p><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b> כעורך דין, המשרד של גיא החזיר מאות מיליוני שקלים לאנשים שנפגעו בפרשות העוקץ ובקריסות הקבלנים. מהניסיון הזה הקים את קהילת נדל״ן למתחילים, ומאז הוביל 15 קבוצות רוכשים עם ערבות בנקאית לכסף, בעסקאות של מעל 600 מיליון ₪. מאות לקוחות כבר נהנים מהתכנון הפיננסי שלו.</p></details>
+        <p class="fq"><small>במילים שלו</small>התחלתי מלתקן ולהחזיר כספים לרוכשים שנעקצו. היום אני מייצר את ההזדמנויות.</p></article>
+    </div></section>
   <section class="sec rv"><h2>מכירים את <em>זה</em>?</h2>
     <div class="pains">${['המשכורת נכנסת, ועד סוף החודש כבר לא ברור לאן היא הלכה.','יש לי כסף ששוכב בעו״ש, ואני לא יודע מה לעשות איתו.','יש לי פנסיה, השתלמות וביטוחים. אין לי מושג מה קורה שם.','כולם מדברים על מניות. אני לא יודע מאיפה מתחילים.','אנחנו מרוויחים יפה, ועדיין לא מצליחים לחסוך.','יש לי הון, ואני מחפש את העסקה הבאה, בארץ או בחו״ל.'].map(q=>`<blockquote>${q}</blockquote>`).join('')}</div>
     <p class="after">אם אחד מהמשפטים האלה נשמע מוכר, הצ'ק-אפ בנוי בדיוק בשבילכם.</p></section>
@@ -499,31 +555,7 @@ function landing(){return `
         <div class="finds"><span class="fl">ומה עלה אצל משפחת לוי (שם בדוי)</span><span class="fd w">כרית ביטחון ל‑2.2 חודשים בלבד</span><span class="fd w">75% מהנכסים בנדל״ן</span><span class="fd c">כיסוי ביטוחי אחד חסר</span></div>
         <button type="button" class="btn auto" data-start>רוצה תמונה כזו לעצמי ←</button><p class="tiny">חינם · בלי התחייבות · חצי דקה למלא</p></div></div></section>
   ${stories()}
-  <section class="sec rv who" id="who"><h2>מי <em>אנחנו</em></h2>
-    <div class="whointro"><p><b>DGI הוקמה על ידי דן קציר וגיא סרוסי, עם מטרה אחת: לשנות את איך שאתם חושבים ומתנהלים עם הכסף שלכם.</b></p>
-      <p>תחשבו על זה: אף אחד לא לימד אותנו איך להתנהל עם כסף. אין שיעור כזה בשום מקום, ולרוב המקום היחיד שאנחנו שואבים ממנו מידע הוא המשפחה הגרעינית. הגיע הזמן לשנות את זה.</p>
-      <p>בדיוק בשביל זה אנחנו כאן: לחבר את כל הנקודות שאף פעם לא חיברתם.</p></div>
-    <div class="ourstory"><p class="joinus">בואו תצטרפו לסיפור של <em>מאות לקוחות</em> שכבר יודעים בדיוק איפה הכסף שלהם עומד, ולאן הוא הולך.</p><h3>הסיפור שלנו הוא <em>שותפות</em></h3>
-      <div class="duo">
-        <div><span class="stk face"><img src="dan.jpg" alt="" width="480" height="480" loading="lazy">דן קציר</span><b>כסף הוא החיים שלו, מאז ומתמיד.</b><p>מגיל צעיר דן מתעסק בפיננסים ובמניות, ותמיד היה זה שעושה סדר בכסף לחברים שלו.</p></div>
-        <div><span class="stk face"><img src="guy.jpg" alt="" width="480" height="480" loading="lazy">עו״ד גיא סרוסי</span><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b><p>עשור שלם גיא החזיר לאנשים כסף מהשקעות נדל״ן שכשלו. היום הוא עושה בדיוק את ההפך: מסתכל על נדל״ן כהשקעה בצורה הוליסטית, ומחבר אותו לכל עולם הפיננסים.</p></div>
-      </div><svg class="merge" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3a8"/><stop offset="1" stop-color="#e6d3a3"/></linearGradient></defs><path d="M75,0 C75,13 50,7 50,20" stroke="url(#mg)"/><path d="M25,0 C25,13 50,7 50,20" stroke="url(#mg)"/></svg>
-      <div class="tog"><span class="stk">יחד</span><b>הכול התחיל מעסקה אחת.</b><p>דן הגיע לעשות עסקת נדל״ן אצל גיא. הערכים, האמונות והאנרגיה התחברו מיד, והחלטנו לחבר את נדל״ן למתחילים ואת התכנון הפיננסי לבית אחד. ככה נולדה DGI.</p></div>
-      <p class="whogo"><span>אז אנחנו כבר מוכנים לצאת לדרך. <em>ואתם?</em></span><button type="button" class="pill-btn cta" data-start>יוצאים לדרך ←</button></p></div>
-    <div class="founders">
-      <article class="fcard"><div class="fhead"><div class="ph"><img src="dan.jpg" alt="דן קציר" width="480" height="480" loading="lazy"></div><div><h3>דן קציר</h3><p class="role">מייסד ומנכ״ל DGI · הקצין שמבין בכסף</p></div></div>
-        <div class="fnum"><div><b class="num">10</b><span>שנים בצה״ל</span></div><div><b>רב‑סרן</b><span>חטיבת גבעתי</span></div><div><b>עשרות</b><span>לקוחות שליווה</span></div></div>
-        <div class="facts"><span>מפקד פלוגה וקצין אג״ם במלחמה</span><span>משפטים, אוניברסיטת רייכמן</span><span>לימודי רישוי ב‑BDO</span></div>
-        <div class="track" aria-label="המסלול של דן">${['מפקד כיתה','מפקד מחלקה','סגן מפקד פלוגה','מפקד פלוגה','קצין אג״ם','רל״ש ראש אמ״ץ','סמנכ״ל נדל״ן למתחילים','מייסד ומנכ״ל DGI'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
-        <p><b>כסף הוא התחביב שלו מגיל צעיר:</b> מניות, נדל״ן, ולעשות סדר לחברים. עשר שנים בצה״ל, ממפקד כיתה בגבעתי ועד רל״ש ראש אמ״ץ, כולל לחימה בכפר עזה בשבעה באוקטובר ועבודה עם תקציבים של מיליארדים. היום הוא סטודנט מצטיין למשפטים ברייכמן, משלים לימודי רישוי ב‑BDO, וכבר ליווה עשרות לקוחות בהחלטות של עשרות מיליוני שקלים.</p>
-        <p class="fq"><small>המטרה</small>לשנות את הדרך שבה אנשים מסתכלים על הכסף שלהם.</p></article>
-      <article class="fcard"><div class="fhead"><div class="ph"><img src="guy.jpg" alt="עו״ד גיא סרוסי" width="480" height="480" loading="lazy"></div><div><h3>עו״ד גיא סרוסי</h3><p class="role">שותף מייסד ב‑DGI · מנכ״ל נדל״ן למתחילים</p></div></div>
-        <div class="fnum"><div><b class="num">15</b><span>קבוצות רוכשים</span></div><div><b class="num" dir="ltr">600M+ ₪</b><span>בעסקאות נדל״ן</span></div><div><b>מאות</b><span>לקוחות</span></div></div>
-        <div class="facts"><span>עורך דין</span><span>תואר ראשון ושני, אוניברסיטת רייכמן</span><span>מייסד קהילת נדל״ן למתחילים</span></div>
-        <div class="track" aria-label="הדרך של גיא">${['תואר ראשון במשפטים','תואר שני, רייכמן','התמחות במשרד גדול','הקמת משרד עורכי דין','פרשות העוקץ','הקמת קהילת נדל״ן למתחילים','קבוצות רוכשים','מנכ״ל נדל״ן למתחילים'].map((r,i)=>`<span><i>${i+1}</i>${r}</span>`).join('')}</div>
-        <p><b>עשר שנים הוא הציל כסף. היום הוא בונה אותו.</b> כעורך דין, המשרד של גיא החזיר מאות מיליוני שקלים לאנשים שנפגעו בפרשות העוקץ ובקריסות הקבלנים. מהניסיון הזה הקים את קהילת נדל״ן למתחילים, ומאז הוביל 15 קבוצות רוכשים עם ערבות בנקאית לכסף, בעסקאות של מעל 600 מיליון ₪. מאות לקוחות כבר נהנים מהתכנון הפיננסי שלו.</p>
-        <p class="fq"><small>במילים שלו</small>התחלתי מלתקן ולהחזיר כספים לרוכשים שנעקצו. היום אני מייצר את ההזדמנויות.</p></article>
-    </div></section>
+  
   <section class="sec rv"><h2>איך זה עובד</h2><div class="flowline" aria-hidden="true"><i></i></div><div class="grid3">
     <div class="cardl"><span class="n">01</span><h3>שאלון קצר</h3><p>שמונה שאלות בלחיצה. בסוף מקבלים ציון ראשוני, עוד לפני הפגישה.</p></div>
     <div class="cardl"><span class="n">02</span><h3>פגישת צ'ק-אפ, חינם</h3><p>עוברים יחד על המספרים ורואים את התמונה המלאה, כולל תחזית קדימה. בלי שיפוטיות, ואפשר לשאול הכול.</p></div>
@@ -546,7 +578,7 @@ function landing(){return `
         <p class="cdiff">ההפרש לטובתכם: <b class="num" id="co3"></b></p>
         <p class="tiny">להמחשה בלבד. חישוב ריבית דריבית בתשואה קבועה, לפני מס, דמי ניהול ואינפלציה. תשואות בשוק ההון אינן מובטחות, ואין בכך ייעוץ השקעות.</p></div></div></section>
   <section class="sec rv"><h2>שאלות <em>נפוצות</em></h2><div class="faq"><details><summary>מה קורה בפגישה הראשונה?</summary><p>עוברים יחד על הכול: הכנסות, הוצאות, חסכונות, פנסיה, ביטוחים, מניות ושוק ההון, הלוואות, משכנתא ונדל״ן. בסוף יש לכם תמונת מצב אחת, ציון, תחזית קדימה ותוכנית פעולה.</p></details><details><summary>זה באמת חינם? איפה הקאץ'?</summary><p>הפגישה הראשונה חינם ובלי התחייבות. מי שרוצה שנמשיך ללוות אותו בוחר מסלול חודשי, החל מ‑200 ₪ לחודש. מי שלא, נשאר עם תמונת המצב והתוכנית שלו.</p></details><details><summary>אני במינוס. זה רלוונטי בשבילי?</summary><p>כן, ואפילו במיוחד. מתחילים מהבסיס: לאן הכסף הולך ואיך בונים תקציב שאפשר לעמוד בו. חיסכון והשקעות באים אחר כך.</p></details><details><summary>יש לי כבר סוכן ביטוח, יועץ פנסיוני או מנהל תיקים. מה אתם מוסיפים?</summary><p>כל אחד מהם רואה חלק אחד. אנחנו מחברים את כל החלקים לתמונה אחת ובודקים שהם עובדים יחד. אנחנו לא מחליפים ייעוץ של בעל רישיון, ובמקום שצריך כזה נגיד לכם.</p></details><details><summary>אפשר לבוא בזוג?</summary><p>כן, ואפילו מומלץ. כסף של בית מנהלים יחד, וכששניכם רואים את אותה תמונה קל יותר להחליט.</p></details><details><summary>אין לי מושג בכסף ובהשקעות. זה בסדר?</summary><p>לגמרי. לא צריך ידע מוקדם ולא צריך להכין כלום. השאלון לוקח חצי דקה, ואת השאר עושים יחד בפגישה.</p></details><details><summary>מה אתם עושים עם הפרטים שלי?</summary><p>הפרטים נשמרים אצלנו ומשמשים רק להכנת הפגישה וליצירת קשר איתכם. אנחנו לא מוכרים ולא מעבירים אותם לאחרים.</p></details></div></section>
-  <section class="band rv"><div><h2>מוכנים לראות איפה אתם עומדים?</h2><p>חצי דקה עכשיו, פגישה ראשונה בלי עלות ובלי התחייבות.</p></div><button type="button" class="btn auto big" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button><a class="walink" href="https://wa.me/972508536669?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20DGI%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.600-1.200.100-.200 0-.300 0-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.500a11 11 0 0 0 4.700 4.300c1.600.700 2.300.700 3.100.600.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.100-1.200Z"/></svg>או דברו איתנו בוואטסאפ</a></section>`}
+  <section class="band rv"><div><h2>מוכנים לראות איפה אתם עומדים?</h2><p>חצי דקה עכשיו, פגישה ראשונה בלי עלות ובלי התחייבות.</p><p class="sig"><span><img src="dan.jpg?v=2" alt="" width="640" height="640" loading="lazy"><img src="guy.jpg" alt="" width="480" height="480" loading="lazy"></span>דן קציר וגיא סרוסי</p></div><button type="button" class="btn auto big" data-start>לחצו כאן ומתחילים <svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button><a class="walink" href="https://wa.me/972508536669?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20DGI%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.600-1.200.100-.200 0-.300 0-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.500a11 11 0 0 0 4.700 4.300c1.600.700 2.300.700 3.100.600.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.100-1.200Z"/></svg>או דברו איתנו בוואטסאפ</a></section>`}
 function reveal(){const els=[...document.querySelectorAll('.rv')];if(!('IntersectionObserver' in window)){document.body.classList.add('pastcta');return}
   const hb=document.querySelector('.hero [data-start]');if(hb)new IntersectionObserver(es=>document.body.classList.toggle('pastcta',!es[0].isIntersecting)).observe(hb);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -554,7 +586,7 @@ function reveal(){const els=[...document.querySelectorAll('.rv')];if(!('Intersec
   setTimeout(()=>els.forEach(el=>el.classList.remove('pre')),6000)}
 function render(){
   const s=$('stage');chrome();
-  if(step<0){s.innerHTML=landing();reveal();scene();calcInit();storiesInit();return}
+  if(step<0){s.innerHTML=landing();reveal();scene();calcInit();storiesInit();document.querySelectorAll(".fmore").forEach(d=>d.open=matchMedia("(min-width:761px)").matches);return}
   clearTimeout(sceneT);
   if(step===0){s.innerHTML=`<div><span class="free">הפגישה הראשונה חינם</span>
       <h1 style="margin-top:16px">נעים להכיר. <em>איך קוראים לכם?</em></h1><p class="lead">זה הדבר היחיד שמקלידים. כל השאר בלחיצה.</p></div>
