@@ -103,6 +103,16 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(47,179,168,.35)}
 .finds .fd{font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid;background:rgba(255,255,255,.02)}
 .finds .fd.w{color:#f0b451;border-color:rgba(240,180,81,.35)}.finds .fd.c{color:#ff8a7e;border-color:rgba(255,138,126,.35)}
 #storylink{margin-inline-start:0}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.qc{margin:0;background:linear-gradient(160deg,var(--raise),var(--surface));border:1px solid var(--line);border-radius:20px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.qc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--hi))}
+.qc .qm{color:var(--accent);opacity:.9}
+.qc h3{margin:0;font-size:1.35rem;line-height:1.3;color:var(--ink)}
+.qc blockquote{margin:0;color:var(--muted);line-height:1.7;font-size:1rem;flex:1}
+.qc figcaption{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.qc figcaption b{display:block;color:var(--ink)}.qc figcaption i{font-style:normal;font-size:.85rem;color:var(--accent)}
+.qav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800}
+.qnote{font-size:.8rem;color:var(--muted);margin-top:12px}
 .st{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
 .sttabs{display:flex;flex-direction:column;gap:6px}
 .stt{font:inherit;text-align:start;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:14px;padding:10px 14px;color:var(--muted);display:flex;flex-direction:column;gap:1px;transition:background .2s,border-color .2s,color .2s}
@@ -488,7 +498,7 @@ function calcInit(){const el=$('calc');if(!el)return;let r=6;const f=v=>'₪'+Ma
   el.addEventListener('input',up);
   el.querySelectorAll('.rt').forEach(b=>b.addEventListener('click',()=>{r=+b.dataset.r;el.querySelectorAll('.rt').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));up()}));up()}
 
-const TS=[];//@@TS
+const TS=[{"n": "נועה", "tag": "יצאה מהמינוס", "h": "להרים את הראש מעל המינוס", "t": "הגעתי אליך די אבודה, עם מינוס קטן. הצלחת לעזור לנו לסדר את הראש ולהרים את הראש מעל המינוס. ועכשיו ליעד הבא: להצליח גם להשקיע קצת."}, {"n": "רועי", "tag": "ליווי אישי", "h": "השירות היה 10/10", "t": "המלצתי לחבר ממה שיצא לי לעבוד איתך, ובאמת השירות היה 10/10. הפגישה התחילה בזמן, ומבחינתי עניין העמידה בזמנים ממש חשוב."}];//@@TS
 let sti=0;
 function storyPanel(i){const t=TS[i],k=t.t.indexOf(t.hi);
   const body=k<0?esc(t.t):esc(t.t.slice(0,k))+'<b>'+esc(t.hi)+'</b>'+esc(t.t.slice(k+t.hi.length));
@@ -497,15 +507,13 @@ function storyPanel(i){const t=TS[i],k=t.t.indexOf(t.hi);
     <div class="stf"><span class="stav" aria-hidden="true">${esc(t.n[0])}</span><span class="stn"><b>${esc(t.n)}${t.a?', <span class="num">'+esc(t.a)+'</span>':''}</b><i>${esc(t.tag)}</i></span>
     <span class="stnav"><button type="button" data-st="-1" aria-label="הסיפור הקודם">→</button><span>${i+1} מתוך ${TS.length}</span><button type="button" data-st="1" aria-label="הסיפור הבא">←</button></span></div>`}
 function stories(){if(!TS.length)return '';
-  return `<section class="sec rv" id="stories"><h2>לקוחות <em>מספרים</em></h2><p>במילים שלהם.</p>
-    <div class="st"><div class="sttabs" role="tablist" aria-label="סיפורי לקוחות">${TS.map((t,i)=>`<button type="button" class="stt${i?'':' on'}" role="tab" aria-selected="${i?'false':'true'}" data-sti="${i}"><b>${esc(t.n)}</b><i>${esc(t.tag)}</i></button>`).join('')}</div>
-    <article class="stp" id="stp" role="tabpanel">${storyPanel(0)}</article></div>
+  return `<section class="sec rv" id="stories"><h2>לקוחות <em>מספרים</em></h2><p>במילים שלהם, מתוך הודעות ששלחו לנו.</p>
+    <div class="qgrid">${TS.map(t=>`<figure class="qc"><svg class="qm" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v-4H6a1 1 0 0 1 1-1h3V7Zm11 0h-4a3 3 0 0 0-3 3v4h5v-4h-2a1 1 0 0 1 1-1h3V7Z"/></svg>
+      <h3>${esc(t.h)}</h3><blockquote>${esc(t.t)}</blockquote>
+      <figcaption><span class="qav" aria-hidden="true">${esc(t.n[0])}</span><span><b>${esc(t.n)}</b><i>${esc(t.tag)}</i></span></figcaption></figure>`).join('')}</div>
+    <p class="qnote">השמות שונו לבקשת הלקוחות.</p>
     <div class="whogo"><b>רוצים להיות הסיפור הבא?</b><button type="button" class="btn auto" data-start>מתחילים בצ'ק-אפ חינם ←</button></div></section>`}
-function storiesInit(){const w=$('stories');if(!w)return;sti=0;
-  const go=i=>{sti=(i+TS.length)%TS.length;const p=$('stp');p.classList.remove('in');p.innerHTML=storyPanel(sti);void p.offsetWidth;p.classList.add('in');
-    w.querySelectorAll('.stt').forEach((b,j)=>{const on=j===sti;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
-      if(on){const tb=b.parentElement;if(tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}})};
-  w.addEventListener('click',e=>{const t=e.target.closest('[data-sti]');if(t)return go(+t.dataset.sti);const n=e.target.closest('[data-st]');if(n)go(sti+ +n.dataset.st)})}
+function storiesInit(){}
 function landing(){return `
   <section class="hero"><div><span class="free">הפגישה הראשונה חינם</span>
     <h1 style="margin-top:16px">כל הכסף שלכם, <em>בתמונה אחת</em></h1>
