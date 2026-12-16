@@ -446,7 +446,7 @@ const Q=[
 ];
 const GOALS=['לצאת מהמינוס','לדעת מה לעשות עם הכסף','דירה ראשונה','דירה להשקעה','לבנות חיסכון','תוכנית ארוכת טווח ליצירת עושר','להשקיע במניות ובשוק ההון'];
 const LAST=Q.length+1;
-const A={},goals=new Set();let name='',phone='',free='',agree=false,step=-1,busy=false;
+const A={},goals=new Set();let name='',phone='',email='',free='',agree=false,step=-1,busy=false;
 
 /* ---- preliminary score: three things the answers can actually support ---- */
 function score(){
@@ -602,6 +602,7 @@ function render(){
       <div class="trust"><div><b>${Q.length}</b>שאלות</div><div><b>30</b>שניות</div><div><b>0 ₪</b>פגישה ראשונה</div></div>
       <label class="fld"><span>שם מלא</span><input type="text" id="n" autocomplete="name" value="${esc(name)}"></label>
       <label class="fld"><span>טלפון</span><input type="tel" id="ph" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(phone)}"></label>
+      <label class="fld"><span>אימייל</span><input type="email" id="em" autocomplete="email" inputmode="email" dir="ltr" style="text-align:right" value="${esc(email)}"></label>
       <p class="err" id="err" hidden></p><button type="button" class="btn" id="go">ממשיכים</button><div class="navrow"><button type="button" class="skip" data-back>חזרה</button></div>`;return}
   if(step<=Q.length){const q=Q[step-1],cur=A[q.k];
     s.innerHTML=`<div><div class="count"><span dir="ltr">${step} / ${Q.length}</span></div><h1>${esc(q.q)}</h1>${q.sub?`<p class="lead">${esc(q.sub)}</p>`:''}</div>
@@ -616,12 +617,12 @@ function go(n){const dir=n<step?-1:1,s=$('stage');step=Math.max(-1,Math.min(LAST
   if(step===0){const i=$('n');if(i&&!name)setTimeout(()=>i.focus({preventScroll:true}),360)}}
 function fail(t,id){const e=$('err');if(e){e.textContent=t;e.hidden=false}if(id&&$(id))$(id).focus()}
 const num=v=>typeof v==='number';
-function message(){const L=["שאלון צ'ק-אפ פיננסי",'שם: '+name];if(phone)L.push('טלפון: '+phone);
+function message(){const L=["שאלון צ'ק-אפ פיננסי",'שם: '+name];if(phone)L.push('טלפון: '+phone);if(email)L.push('אימייל: '+email);
   Q.forEach(q=>{const a=A[q.k];if(!a)return;
     if(a.length>1&&num(a[1])){const big=q.k!=='a'&&q.k!=='k',v=big?a[1].toLocaleString('en-US'):String(a[1]);L.push(q.lbl+': '+v+(v===a[0]?'':' (לפי הטווח: '+a[0]+')'))}
     else L.push(q.lbl+': '+a[0])});
   if(goals.size)L.push('מטרה: '+[...goals].join(', '));const fr=free.replace(/\s+/g,' ').trim();if(fr)L.push('במילים שלהם: '+fr);const sc=score();if(sc)L.push('ציון ראשוני: '+sc.total);return L.join('\n')}
-function payload(){const t=k=>A[k]?A[k][0]:'',sc=score();return JSON.stringify({name,phone,age:t('a'),marital:t('ms'),kids:t('k'),work:t('w'),income:t('i1'),expenses:t('ex'),savings:t('lq'),repayments:t('lp'),housing:t('hs'),goal:[[...goals].join(', '),free.trim()?'במילים שלהם: '+free.replace(/\s+/g,' ').trim():'',sc?'ציון ראשוני: '+sc.total:''].filter(Boolean).join(' | '),text:message()})}
+function payload(){const t=k=>A[k]?A[k][0]:'',sc=score();return JSON.stringify({name,phone,email,age:t('a'),marital:t('ms'),kids:t('k'),work:t('w'),income:t('i1'),expenses:t('ex'),savings:t('lq'),repayments:t('lp'),housing:t('hs'),goal:[[...goals].join(', '),free.trim()?'במילים שלהם: '+free.replace(/\s+/g,' ').trim():'',sc?'ציון ראשוני: '+sc.total:''].filter(Boolean).join(' | '),text:message()})}
 function waUrl(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(message())}
 function syncSend(){const b=$('send');if(b)b.href=!ENDPOINT&&agree?waUrl():'#'}
 function finish(mode){step=LAST+1;document.body.classList.remove('landing');$('barwrap').hidden=true;$('back').hidden=true;$('topcta').hidden=true;
@@ -644,12 +645,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-start]');i
 $('storylink').addEventListener('click',()=>{const w=$('stories');if(w)w.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 $('wholink').addEventListener('click',()=>{const w=$('who');if(w)w.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 $('back').addEventListener('click',()=>go(step-1));
-$('stage').addEventListener('input',e=>{const t=e.target;if(t.id==='n')name=t.value;if(t.id==='ph')phone=t.value;if(t.id==='fr')free=t.value;if(t.id==='ok'){agree=t.checked;syncSend()}const er=$('err');if(er)er.hidden=true});
+$('stage').addEventListener('input',e=>{const t=e.target;if(t.id==='n')name=t.value;if(t.id==='ph')phone=t.value;if(t.id==='em')email=t.value;if(t.id==='fr')free=t.value;if(t.id==='ok'){agree=t.checked;syncSend()}const er=$('err');if(er)er.hidden=true});
 $('stage').addEventListener('keydown',e=>{if(e.key==='Enter'&&step===0&&e.target.tagName==='INPUT'){e.preventDefault();$('go').click()}});
 $('stage').addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.back!==undefined){go(step-1);return}
-  if(t.id==='go'){name=name.trim();phone=phone.trim();if(!name)return fail('חסר שם מלא.','n');go(1);return}
+  if(t.id==='go'){name=name.trim();phone=phone.trim();email=email.trim();if(!name)return fail('חסר שם מלא.','n');if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('כתובת המייל לא נראית תקינה.','em');go(1);return}
   if(t.id==='skip'){delete A[Q[step-1].k];go(step+1);return}
   if(t.dataset.i!==undefined){if(busy)return;busy=true;const q=Q[step-1];A[q.k]=q.o[+t.dataset.i];
     t.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===t?'true':'false'));setTimeout(()=>{busy=false;go(step+1)},230);return}
